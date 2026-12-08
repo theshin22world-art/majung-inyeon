@@ -13,7 +13,7 @@ await loadLang(LANG);
 applyLang(document.body, LANG);
 mountSwitcher(document.querySelector('.top'), LANG, () => location.reload());
 
-const CHECKOUT_URL = '';   // 결제사가 정해지면 결제 주소만 넣는다 (주문번호 CLA- · utm 은 자동으로 붙는다)
+const CHECKOUT_URL = 'https://shiniverse85.gumroad.com/l/inyeon';   // Gumroad 상품 (대표 결정 · 2026-12-08 게시). 주문번호 CLA- · utm 은 자동으로 붙는다
 let UTM = {};
 try { UTM = rememberUtm(location.search, sessionStorage); } catch { UTM = {}; }
 
