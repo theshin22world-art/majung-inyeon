@@ -43,6 +43,16 @@ export function applyLang(root, code) {
     const rep = dict && typeof dict[key] === 'string' ? dict[key] : null;
     n.nodeValue = rep ? orig.replace(key, rep) : orig;
   }
+  // 글자가 속성에 있는 것: 타자 효과 제목(data-t) · 입력칸 안내(placeholder)
+  for (const el of root.querySelectorAll('[data-t],[placeholder]')) {
+    for (const attr of ['data-t', 'placeholder']) {
+      if (!el.hasAttribute(attr)) continue;
+      const k = `${attr}:`; if (!originals.has(el)) originals.set(el, {});
+      const o = originals.get(el); if (o[k] === undefined) o[k] = el.getAttribute(attr);
+      const rep = dict && typeof dict[o[k].trim()] === 'string' ? dict[o[k].trim()] : null;
+      el.setAttribute(attr, rep || o[k]);
+    }
+  }
   document.documentElement.lang = code;
   const meta = dict && dict._meta;
   if (!originals.has(document)) originals.set(document, { title: document.title, desc: document.querySelector('meta[name=description]')?.content || '' });

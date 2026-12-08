@@ -6,12 +6,14 @@ import { savedKey } from './verify.mjs';
 import { rememberUtm, newOrderId, checkoutUrl } from './track.mjs';
 import { W, H, cardModel, shareUrl, drawCard } from './share.mjs';
 import { pickLang, loadLang, t, applyLang, mountSwitcher } from './i18n.mjs';
+import { init as initMotion, setReel } from './motion.mjs';
 
 // 언어: ?lang= → 저장값 → 브라우저 언어. 바꾸면 새로 고침 (대표 지시 #130)
 const LANG = pickLang(location.search, localStorage, navigator.language);
 await loadLang(LANG);
 applyLang(document.body, LANG);
-mountSwitcher(document.querySelector('.top'), LANG, () => location.reload());
+mountSwitcher(document.querySelector('.topbar .r'), LANG, () => location.reload());
+initMotion();   // 샘플 템플릿의 움직임 (번역이 끝난 글자로)
 
 const CHECKOUT_URL = 'https://shiniverse85.gumroad.com/l/inyeon';   // Gumroad 상품 (대표 결정 · 2026-12-08 게시). 주문번호 CLA- · utm 은 자동으로 붙는다
 let UTM = {};
@@ -59,9 +61,10 @@ function readPerson(p, label) {
 }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// 두 사람 카드: 샘플의 서비스 카드(scard) 규격. 그림 자리에 일주 한자
 function renderCard(el, card, who) {
-  el.className = `card ${card.element.toLowerCase()}`;
-  el.innerHTML = `<span class="who">${esc(who)}</span><span class="han">${card.han}</span><span class="ko">${card.ko} ${t('day pillar')}</span><h3>${card.title}</h3><p>${card.headline}</p>`;
+  el.className = `scard ${card.element.toLowerCase()}`;
+  el.innerHTML = `<span class="han">${card.han}</span><div><span class="who">${esc(who)}</span><h3>${card.title}</h3><p>${card.headline}</p><span class="meta">${card.ko} ${t('day pillar')}</span></div>`;
 }
 
 form.addEventListener('submit', e => {
@@ -80,7 +83,7 @@ form.addEventListener('submit', e => {
   $('#notes').hidden = !notes.length; $('#notes').textContent = notes.join(' ');
   // 잠긴 목차에 두 사람 이름을 넣는다: 이미 "우리 것" 인 내용이 잠겨 있다고 느끼게 (마케팅 교본 2절 2번)
   const pair = form.a_name.value.trim() && form.b_name.value.trim() ? `${esc(na)} & ${esc(nb)}` : t('You two');
-  $('#lockedList').innerHTML = pv.lockedSections.map(sec => `<li><b>${pair}: ${esc(sec)}</b><span>${t('locked.sub', {}, 'Written from your two charts. It appears after you unlock the report.')}</span></li>`).join('');
+  $('#lockedList').innerHTML = pv.lockedSections.map((sec, i) => `<article class="scard blur"><div><span class="who">${String(i + 1).padStart(2, '0')}</span><h3>${pair}: ${esc(sec)}</h3><p>${t('locked.sub', {}, 'Written from your two charts. It appears after you unlock the report.')}</p></div></article>`).join('');
   // 입력을 이 브라우저에 남긴다 (결제 뒤 /unlock 에서 돌아왔을 때 다시 묻지 않으려고). 서버로는 가지 않는다.
   try { localStorage.setItem('inyeon_inputs', JSON.stringify(Object.fromEntries(['a_name','a_m','a_d','a_y','a_t','a_tz','a_unknown','b_name','b_m','b_d','b_y','b_t','b_tz','b_unknown'].map(k => [k, form[k].type === 'checkbox' ? form[k].checked : form[k].value])))); } catch {}
   const unlocked = !!savedKey(localStorage);
@@ -92,8 +95,7 @@ form.addEventListener('submit', e => {
   lastShare = cardModel({ names: [na, nb], cards: pv.cards, score: pv.score, relationTitle: pv.relationTitle });
   $('#shareNote').textContent = '';
   const res = $('#result'); res.hidden = false;
-  $('#scoreNum').textContent = pv.score;
-  requestAnimationFrame(() => { $('#ringFg').style.strokeDashoffset = String(326.7 * (1 - pv.score / 100)); });
+  setReel($('#scoreNum'), pv.score);   // 샘플의 숫자 릴로 점수를 굴린다
   if (!new URLSearchParams(location.search).has('shot')) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
@@ -101,8 +103,8 @@ form.addEventListener('submit', e => {
 const pillarsHtml = p => `<div class="rp">${['hour', 'day', 'month', 'year'].map(k => `<div class="pl"><span>${k}</span>${p[k] ? `<b>${p[k].han[0]}</b><b>${p[k].han[1]}</b>` : '<b>?</b><b>?</b>'}</div>`).join('')}</div>`;
 function renderReport(r) {
   const sec = (title, body) => `<h2>${esc(title)}</h2>${body.map(x => `<p>${esc(x)}</p>`).join('')}`;
-  const people = r.people.map(p => `<h2 class="who-h">${esc(p.name)} <span class="han">${p.han}</span> <span class="fine" style="margin:0">${esc(p.title)}</span></h2><p>${esc(p.core)}</p><p>${esc(p.love)}</p><p>${esc(p.watch)}</p>${pillarsHtml(p.pillars)}`).join('');
-  return `<p class="eyebrow center">Your full reading</p>${people}${sec(r.elements.title, r.elements.body)}${sec(r.strengths.title, r.strengths.body)}${sec(r.care.title, r.care.body)}${sec(r.year2027.title, r.year2027.body)}${r.notes.length ? `<p class="note">${esc(r.notes.join(' '))}</p>` : ''}<p class="fine">${esc(r.disclaimer)}</p>`;
+  const people = r.people.map(p => `<h2 class="who-h">${esc(p.name)} <span class="han">${p.han}</span> <span class="small">${esc(p.title)}</span></h2><p>${esc(p.core)}</p><p>${esc(p.love)}</p><p>${esc(p.watch)}</p>${pillarsHtml(p.pillars)}`).join('');
+  return `<div class="lab"><span class="n">(04)</span>${esc(t('Your full reading', {}, 'Your full reading'))}</div>${people}${sec(r.elements.title, r.elements.body)}${sec(r.strengths.title, r.strengths.body)}${sec(r.care.title, r.care.body)}${sec(r.year2027.title, r.year2027.body)}${r.notes.length ? `<p class="note">${esc(r.notes.join(' '))}</p>` : ''}<p class="fine">${esc(r.disclaimer)}</p>`;
 }
 
 // 공유 점수 카드: 휴대폰은 공유 창(그림 + 주소), 컴퓨터는 그림 내려받기

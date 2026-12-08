@@ -5,147 +5,219 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inyeon: Korean Saju compatibility for two</title>
 <meta name="description" content="Enter two birthdays and get your Korean Saju compatibility reading in 60 seconds.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#top"><span class="brand-han">인연</span><span class="brand-en">Inyeon</span></a>
-  <a class="top-cta" href="#start">Start free</a>
+
+<div class="topbar" id="top">
+  <div class="l">Seoul, Korea<span>\</span>Korean Saju for two<span>\</span><span class="crew" style="margin:0;color:inherit"><i class="dot"></i>Free preview in 60 seconds</span></div>
+  <div class="r"><span class="txt">Full reading<b>$9.99</b></span></div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav-l">
+    <a class="logo" href="#top" aria-label="Inyeon home"><img src="img/seal.png" alt=""></a>
+    <nav class="pill" aria-label="Main menu">
+      <a href="#top" data-s="top" class="on">Home</a>
+      <a href="#about" data-s="about">What is Saju</a>
+      <a href="#inside" data-s="inside">Full reading</a>
+      <a href="#faq" data-s="faq">Questions</a>
+      <button class="burger" id="burger" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M4 8h16M4 16h16"/></svg></button>
+    </nav>
+  </div>
+  <a class="book" href="#start">Start free <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
 </header>
+<div class="menu" id="menu">
+  <button class="x" id="menuX" aria-label="Close menu"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a href="#top">Home</a><a href="#about">What is Saju</a><a href="#inside">Full reading</a><a href="#faq">Questions</a><a href="#start">Start free</a>
+</div>
 
-<main id="top">
-  <section class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">Korean Saju compatibility</p>
-      <h1>In Korea, couples read their Saju before they say yes.</h1>
-      <p class="lede">Enter two birthdays. See your Korean compatibility reading in 60 seconds, calculated from the real solar calendar and not from a quiz.</p>
-      <a class="btn" href="#start">Read our Saju free</a>
-      <p class="fine">Free preview. No card needed to see your score.</p>
+<section class="hero" id="hero" aria-label="Intro">
+  <img class="hero-art hero-birds" src="img/cranes.png" alt="">
+  <img class="hero-art hero-cloud-left" src="img/cloud-l.png" alt="">
+  <img class="hero-art hero-cloud-right" src="img/cloud-r.png" alt="">
+  <img class="hero-art hero-wall" src="img/hanok.png" alt="">
+  <img class="hero-art hero-seal" src="img/seal.png" alt="">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1 class="h1"><span class="ln"><span>In Korea, couples read their Saju</span></span><span class="ln"><span class="g">before they say yes.</span></span></h1>
+      <p class="hero-lede fx d1">Enter two birthdays. See your Korean compatibility reading in 60 seconds, calculated from the real solar calendar and not from a quiz.</p>
+      <a class="btn fx d2" href="#start">Read our Saju free <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="sample">
-        <div class="sample-row">
-          <div class="mini-card wood"><span class="han">甲子</span><span class="mini-title">Yang Wood Rat</span></div>
-          <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" style="stroke-dashoffset:42"/></svg><span class="ring-num">87</span></div>
-          <div class="mini-card fire"><span class="han">丁丑</span><span class="mini-title">Yin Fire Ox</span></div>
+    <div class="reel-box fx d3">
+      <div class="prog"><span id="pn">01</span><i><b id="pb"></b></i><span>03</span></div>
+      <div class="cards"><div class="cards-track" id="track">
+        <button class="hcard on" type="button"><img src="img/seal.png" alt=""><span><b>Two birthdays</b><small>Date, time if you know it, and the city where each of you was born.</small></span></button>
+        <button class="hcard" type="button"><img src="img/cranes.png" alt=""><span><b>Four pillars each</b><small>Each birth moment becomes the year, month, day, and hour pillars.</small></span></button>
+        <button class="hcard" type="button"><img src="img/cloud-r.png" alt=""><span><b>One reading for two</b><small>Where your elements click, and where to be careful.</small></span></button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about wrap" id="about">
+  <div class="about-g">
+    <div class="lab"><span class="n">(01)</span><span class="type" data-t="What is Saju"></span></div>
+    <p class="state" id="state">Saju means <b>four pillars.</b> Korea reads the year, month, day, and hour of birth as eight characters, each tied to one of five elements. Families have compared two people's charts before engagements for centuries. <b>It is called gunghap,</b> and it is still common today.</p>
+  </div>
+  <div class="stats" id="stats">
+    <div class="stat"><div class="num" data-v="60"></div><small>traditional<br>pillar cards</small></div>
+    <div class="stat"><div class="num" data-v="8"></div><small>characters<br>in one chart</small></div>
+    <div class="stat"><div class="num" data-v="5"></div><small>elements: wood, fire,<br>earth, metal, water</small></div>
+    <div class="stat"><div class="num" data-v="60"></div><small>seconds to<br>your free preview</small></div>
+  </div>
+  <div class="certs up">
+    <span class="lab">How we calculate</span>
+    <ul>
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Real solar terms, not a quiz</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Time zone and daylight saving time</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hour pillar optional</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Birth details never leave your browser</li>
+    </ul>
+  </div>
+</section>
+
+<section class="proc wrap" id="start">
+  <div class="cta-grid">
+    <div class="frame up" id="frame">
+      <div class="photo"><img src="img/hanok.png" alt=""></div>
+      <div class="frame-c in">
+        <div class="lab"><span class="n">(02)</span>Start with your birthdays</div>
+        <h2 class="h2"><span class="ln">Two birthdays.</span><span class="ln g">One reading.</span></h2>
+        <p>Takes about a minute. Your partner's time of birth is optional. Birth details stay in your browser. We never store them.</p>
+        <div class="call-us"><small>Free preview first</small><b>No card needed</b><small>Full reading $9.99. Not happy? Reply for a full refund.</small></div>
+      </div>
+    </div>
+    <form class="form in up" id="f" novalidate>
+      <span class="lab">Free preview</span>
+      <h3>Reveal our reading</h3>
+      <div class="fields">
+        <span class="lab who">You</span>
+        <label for="a_name">First name</label><input class="w" id="a_name" name="a_name" maxlength="24" autocomplete="off" placeholder="Your first name (optional)">
+        <div class="r3">
+          <label for="a_m">Month</label><select id="a_m" name="a_m" required></select>
+          <label for="a_d">Day</label><select id="a_d" name="a_d" required></select>
+          <label for="a_y">Year</label><select id="a_y" name="a_y" required></select>
         </div>
-        <p class="sample-line">One feeds the other</p>
-      </div>
-    </div>
-  </section>
+        <label for="a_t">Time of birth</label><input type="time" id="a_t" name="a_t">
+        <label for="a_tz">Born in</label><select id="a_tz" name="a_tz" required></select>
+        <div class="age-c w"><label><input type="checkbox" name="a_unknown">I do not know the time</label></div>
 
-  <section class="steps">
-    <div class="step"><span class="n">1</span><h3>Two birthdays</h3><p>Date, time if you know it, and the city where each of you was born.</p></div>
-    <div class="step"><span class="n">2</span><h3>Four pillars each</h3><p>We convert each birth moment into the year, month, day, and hour pillars used in Korean Saju.</p></div>
-    <div class="step"><span class="n">3</span><h3>One reading for two</h3><p>See how your elements meet: where you click, and where to be careful.</p></div>
-  </section>
-
-  <section class="form-wrap" id="start">
-    <h2>Start with your birthdays</h2>
-    <p class="sub">Takes about a minute. Your partner's time of birth is optional.</p>
-    <form id="f" novalidate>
-      <div class="people">
-        <fieldset class="person" data-p="a">
-          <legend>You</legend>
-          <label>First name <span class="opt">optional</span><input name="a_name" maxlength="24" autocomplete="off"></label>
-          <div class="row3">
-            <label>Month<select name="a_m" required></select></label>
-            <label>Day<select name="a_d" required></select></label>
-            <label>Year<select name="a_y" required></select></label>
-          </div>
-          <label>Time of birth<input type="time" name="a_t"></label>
-          <label class="check"><input type="checkbox" name="a_unknown"> I do not know the time</label>
-          <label>Born in<select name="a_tz" required></select></label>
-        </fieldset>
-        <fieldset class="person" data-p="b">
-          <legend>Your partner</legend>
-          <label>First name <span class="opt">optional</span><input name="b_name" maxlength="24" autocomplete="off"></label>
-          <div class="row3">
-            <label>Month<select name="b_m" required></select></label>
-            <label>Day<select name="b_d" required></select></label>
-            <label>Year<select name="b_y" required></select></label>
-          </div>
-          <label>Time of birth<input type="time" name="b_t"></label>
-          <label class="check"><input type="checkbox" name="b_unknown"> I do not know the time</label>
-          <label>Born in<select name="b_tz" required></select></label>
-        </fieldset>
+        <span class="lab who">Your partner</span>
+        <label for="b_name">First name</label><input class="w" id="b_name" name="b_name" maxlength="24" autocomplete="off" placeholder="Partner's first name (optional)">
+        <div class="r3">
+          <label for="b_m">Month</label><select id="b_m" name="b_m" required></select>
+          <label for="b_d">Day</label><select id="b_d" name="b_d" required></select>
+          <label for="b_y">Year</label><select id="b_y" name="b_y" required></select>
+        </div>
+        <label for="b_t">Time of birth</label><input type="time" id="b_t" name="b_t">
+        <label for="b_tz">Born in</label><select id="b_tz" name="b_tz" required></select>
+        <div class="age-c w"><label><input type="checkbox" name="b_unknown">I do not know the time</label></div>
       </div>
-      <p class="err" id="err" role="alert" hidden></p>
-      <button class="btn wide" type="submit">Reveal our reading</button>
-      <p class="fine center">Birth details stay in your browser. We never store them.</p>
+      <p class="ok bad" id="err" role="alert" hidden></p>
+      <button class="btn" type="submit">Reveal our reading <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+      <p class="ok">Free preview. No card needed to see your score.</p>
     </form>
-  </section>
+  </div>
+</section>
 
-  <section class="result" id="result" hidden>
-    <p class="eyebrow center">Your free preview</p>
-    <div class="pair">
-      <article class="card" id="cardA"></article>
-      <div class="score">
-        <div class="ring big"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/></svg><span class="ring-num" id="scoreNum">0</span></div>
-        <p class="score-label">Saju match score</p>
-      </div>
-      <article class="card" id="cardB"></article>
+<section class="svc wrap" id="result" hidden>
+  <div class="rv">
+    <div class="lab"><span class="n">(03)</span><span class="type" data-t="Your free preview"></span></div>
+    <div class="sec-head">
+      <h2 class="h2"><span class="ln" id="relTitle"></span><span class="ln g">Your Saju match</span></h2>
+      <p class="up" id="relLine"></p>
     </div>
-    <div class="verdict">
-      <h2 id="relTitle"></h2>
-      <p id="relLine"></p>
-      <p class="note" id="notes" hidden></p>
-      <div class="share-row"><button class="btn ghost" id="share" type="button">Share our match card</button><p class="fine center" id="shareNote" aria-live="polite"></p></div>
-    </div>
+  </div>
+  <div class="svc-grid">
+    <article class="scard" id="cardA"></article>
+    <article class="scard" id="cardB"></article>
+  </div>
+  <div class="stats score-row">
+    <div class="stat"><div class="num" id="scoreNum"></div><small>Saju match score<br>out of 100</small></div>
+    <button class="btn" id="share" type="button">Share our match card <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+    <p class="ok" id="shareNote" aria-live="polite" style="margin:0"></p>
+  </div>
+  <p class="ok" id="notes" hidden></p>
 
-    <div class="report" id="report" hidden></div>
-    <div class="locked">
-      <ul class="locked-list" id="lockedList" aria-hidden="true"></ul>
-      <div class="paywall">
-        <h3 id="paywallTitle">Unlock your full reading</h3>
-        <p>Five more sections written from your two charts, plus a card with all your pillars.</p>
-        <button class="btn wide" id="buy" type="button">Unlock the full report: $9.99</button>
-        <p class="fine center" id="buyNote">One payment. Delivered by email in about 2 minutes. Not happy? Reply for a full refund.</p>
-      </div>
+  <div class="report" id="report" hidden></div>
+  <div class="locked">
+    <div class="lab chk-t"><span class="type" data-t="In your full reading"></span></div>
+    <div class="svc-grid" id="lockedList" aria-hidden="true"></div>
+    <div class="step open">
+      <div class="step-h"><span class="n">04</span><h3 id="paywallTitle">Unlock your full reading</h3><span class="m">$9.99</span></div>
+      <div class="step-b"><div>
+        <div class="step-c one">
+          <p>Five more sections written from your two charts, plus a card with all your pillars. Opens right after checkout with the license key in your receipt.</p>
+          <div class="step-f">
+            <span><small>One payment</small><b>$9.99, no subscription</b></span>
+            <span><small>Not happy?</small><b>Reply for a full refund</b></span>
+            <button class="btn" id="buy" type="button">Unlock the full report <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+          </div>
+        </div>
+      </div></div>
     </div>
-  </section>
+    <p class="ok" id="buyNote">One payment. Opens right after checkout. Not happy? Reply for a full refund.</p>
+  </div>
+</section>
 
-  <section class="inside">
-    <h2>What is inside the full report</h2>
-    <div class="grid">
-      <div class="item"><h3>Your two day pillars</h3><p>Each of you gets one of 60 traditional pillar cards, with your core nature, how you love, and what to watch.</p></div>
-      <div class="item"><h3>Why your elements fit</h3><p>Wood, Fire, Earth, Metal, Water: which of you feeds, mirrors, or shapes the other.</p></div>
-      <div class="item"><h3>Where you click</h3><p>Harmony pairs and triads between your charts, explained in plain English.</p></div>
-      <div class="item"><h3>Where to be careful</h3><p>The honest part. Where your rhythms differ and what helps.</p></div>
-      <div class="item"><h3>Your 2027 together</h3><p>2027 is a Fire year. See what that means for each of you.</p></div>
-      <div class="item"><h3>Full chart card</h3><p>A clean image of every pillar for both of you, sized for stories.</p></div>
+<section class="proc wrap" id="inside">
+  <div class="rv">
+    <div class="lab"><span class="n">(04)</span><span class="type" data-t="Inside the full reading"></span></div>
+    <div class="sec-head">
+      <h2 class="h2"><span class="ln">Six parts,</span><span class="ln g">all from your two charts.</span></h2>
+      <p class="up">Nothing generic. Every line is written from the eight characters of each of you.</p>
     </div>
-  </section>
+  </div>
+  <div id="steps">
+    <div class="step up open"><button class="step-h" type="button" aria-expanded="true"><span class="n">01</span><h3>Your two day pillars</h3><span class="m">60 cards</span><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button><div class="step-b"><div><div class="step-c one"><p>Each of you gets one of 60 traditional pillar cards, with your core nature, how you love, and what to watch.</p><div class="step-f"><span><small>For each of you</small><b>One card</b></span><span><small>Written from</small><b>Your day pillar</b></span><a class="btn" href="#start">Start free <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></div></div></div>
+    <div class="step up"><button class="step-h" type="button" aria-expanded="false"><span class="n">02</span><h3>Why your elements fit</h3><span class="m">Five elements</span><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button><div class="step-b"><div><div class="step-c one"><p>Wood, Fire, Earth, Metal, Water: which of you feeds, mirrors, or shapes the other.</p><div class="step-f"><span><small>Reads</small><b>Both charts together</b></span><span><small>Explains</small><b>Who feeds whom</b></span><a class="btn" href="#start">Start free <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></div></div></div>
+    <div class="step up"><button class="step-h" type="button" aria-expanded="false"><span class="n">03</span><h3>Where you click</h3><span class="m">Harmony</span><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button><div class="step-b"><div><div class="step-c one"><p>Harmony pairs and triads between your charts, explained in plain English.</p><div class="step-f"><span><small>Looks for</small><b>Pairs and triads</b></span><span><small>Told in</small><b>Plain English</b></span><a class="btn" href="#start">Start free <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></div></div></div>
+    <div class="step up"><button class="step-h" type="button" aria-expanded="false"><span class="n">04</span><h3>Where to be careful</h3><span class="m">The honest part</span><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button><div class="step-b"><div><div class="step-c one"><p>The honest part. Where your rhythms differ and what helps.</p><div class="step-f"><span><small>Shows</small><b>Where rhythms differ</b></span><span><small>And</small><b>What helps</b></span><a class="btn" href="#start">Start free <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></div></div></div>
+    <div class="step up"><button class="step-h" type="button" aria-expanded="false"><span class="n">05</span><h3>Your 2027 together</h3><span class="m">Fire year</span><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button><div class="step-b"><div><div class="step-c one"><p>2027 is a Fire year. See what that means for each of you.</p><div class="step-f"><span><small>The year</small><b>2027, Fire</b></span><span><small>For</small><b>Each of you</b></span><a class="btn" href="#start">Start free <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></div></div></div>
+    <div class="step up"><button class="step-h" type="button" aria-expanded="false"><span class="n">06</span><h3>Full chart card</h3><span class="m">Every pillar</span><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button><div class="step-b"><div><div class="step-c one"><p>A clean card of every pillar for both of you, sized for stories.</p><div class="step-f"><span><small>Contains</small><b>All eight characters, twice</b></span><span><small>Sized for</small><b>Stories</b></span><a class="btn" href="#start">Start free <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></div></div></div>
+  </div>
+</section>
 
-  <section class="about">
-    <div class="about-text">
-      <h2>What is Saju?</h2>
-      <p>Saju (사주) means four pillars. It is the Korean tradition of reading the year, month, day, and hour of birth as eight characters, each tied to one of five elements.</p>
-      <p>Korean families have compared two people's Saju before engagements for centuries. The practice is called gunghap (궁합), and it is still common today.</p>
-      <p>Unlike a Western sun sign, a Saju chart changes with the exact solar term and the hour, so two people born in the same month can read very differently.</p>
+<section class="svc wrap" id="faq">
+  <div class="rv">
+    <div class="lab"><span class="n">(05)</span><span class="type" data-t="Questions"></span></div>
+    <div class="sec-head">
+      <h2 class="h2"><span class="ln">Before you</span><span class="ln g">enter two birthdays.</span></h2>
+      <p class="up">Short answers. Reply to your receipt email if you need more.</p>
     </div>
-    <div class="pillars" aria-hidden="true">
-      <div class="pl"><span>Hour</span><b>庚</b><b>午</b></div>
-      <div class="pl"><span>Day</span><b>甲</b><b>辰</b></div>
-      <div class="pl"><span>Month</span><b>丙</b><b>寅</b></div>
-      <div class="pl"><span>Year</span><b>甲</b><b>辰</b></div>
-    </div>
-  </section>
+  </div>
+  <div class="chk" id="chk">
+    <div class="ci"><button type="button" aria-expanded="false"><span class="n">01</span>Is this the same as a Chinese zodiac match?<span class="pl"></span></button><div class="ex"><p>No. The zodiac animal is only one of eight characters in a Saju chart. We read all of the ones your birth data allows.</p></div></div>
+    <div class="ci" style="transition-delay:60ms"><button type="button" aria-expanded="false"><span class="n">02</span>What if I do not know a birth time?<span class="pl"></span></button><div class="ex"><p>You still get a reading from the year, month, and day pillars. We leave the hour pillar out and tell you so.</p></div></div>
+    <div class="ci" style="transition-delay:120ms"><button type="button" aria-expanded="false"><span class="n">03</span>How is the chart calculated?<span class="pl"></span></button><div class="ex"><p>We convert each birth moment to the sun's position and use the traditional solar terms, with time zone and daylight saving time taken into account. If someone was born within minutes of a solar term change, we flag it.</p></div></div>
+    <div class="ci" style="transition-delay:180ms"><button type="button" aria-expanded="false"><span class="n">04</span>Can I get a refund?<span class="pl"></span></button><div class="ex"><p>Yes. Reply to your receipt email and we refund you in full.</p></div></div>
+    <div class="ci" style="transition-delay:240ms"><button type="button" aria-expanded="false"><span class="n">05</span>Is this a prediction?<span class="pl"></span></button><div class="ex"><p>No. Saju is a traditional way of reflecting on personality and relationships. It is for enjoyment and self reflection, and it is not advice about health, money, or legal matters.</p></div></div>
+    <div class="ci" style="transition-delay:300ms"><button type="button" aria-expanded="false"><span class="n">06</span>Do you keep our birthdays?<span class="pl"></span></button><div class="ex"><p>No. The chart is calculated in your browser. Birth details are never sent to us.</p></div></div>
+  </div>
+</section>
 
-  <section class="faq">
-    <h2>Questions</h2>
-    <details><summary>Is this the same as a Chinese zodiac match?</summary><p>No. The zodiac animal is only one of eight characters in a Saju chart. We read all of the ones your birth data allows.</p></details>
-    <details><summary>What if I do not know a birth time?</summary><p>You still get a reading from the year, month, and day pillars. We leave the hour pillar out and tell you so.</p></details>
-    <details><summary>How is the chart calculated?</summary><p>We convert each birth moment to the sun's position and use the traditional solar terms, with time zone and daylight saving time taken into account. If someone was born within minutes of a solar term change, we flag it.</p></details>
-    <details><summary>Can I get a refund?</summary><p>Yes. Reply to your delivery email and we refund you in full.</p></details>
-    <details><summary>Is this a prediction?</summary><p>No. Saju is a traditional way of reflecting on personality and relationships. It is for enjoyment and self reflection, and it is not advice about health, money, or legal matters.</p></details>
-  </section>
-</main>
+<div class="trust wrap" id="trust">
+  <div class="tr"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><div><small>Privacy</small><b>Birth details stay in your browser</b></div></div>
+  <div class="tr"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><small>Refunds</small><b>Reply to your receipt, full refund</b></div></div>
+  <div class="tr"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><small>Delivery</small><b>Opens right after checkout</b></div></div>
+</div>
 
 <footer class="foot">
-  <p><span class="brand-han">인연</span> Inyeon means the tie that brings two people together.</p>
-  <p class="fine">For reflection and enjoyment. Not advice about health, money, or legal matters.</p>
+  <div class="foot-t rv">
+    <h2 class="h2"><span class="ln">Inyeon means the tie</span><span class="ln g">that brings two people together.</span></h2>
+    <nav aria-label="Footer menu"><a href="#about">What is Saju</a><a href="#inside">Full reading</a><a href="#faq">Questions</a><a href="#start">Start free</a><a href="unlock">I have a license key</a></nav>
+  </div>
+  <div class="info up">
+    <div><small>Price</small><span>$9.99, one payment<br>No subscription</span></div>
+    <div><small>Delivery</small><span>License key in your receipt<br>Opens on this site</span></div>
+    <div><small>Refunds</small><span>Reply to your receipt email<br>Full refund</span></div>
+    <div><small>Note</small><span>For reflection and enjoyment<br>Not advice about health, money, or legal matters</span></div>
+  </div>
+  <div class="mark" id="mark" aria-hidden="true" data-t="인연 Inyeon"></div>
+  <div class="foot-b"><span>© 2026 Inyeon</span><a class="totop" href="#top">Back to top <i><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></a></div>
 </footer>
-<script type="module" src="app.js?v=4"></script>
+
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>

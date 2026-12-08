@@ -5,27 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inyeon: open your full reading</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
-<body>
-<header class="top">
-  <a class="brand" href="./"><span class="brand-han">인연</span><span class="brand-en">Inyeon</span></a>
+<body class="unlock">
+<div class="topbar" id="top">
+  <div class="l">Seoul, Korea<span>\</span>Korean Saju for two<span>\</span><span class="crew" style="margin:0;color:inherit"><i class="dot"></i>Thank you for your purchase</span></div>
+  <div class="r"><span class="txt">Full reading<b>$9.99</b></span></div>
+</div>
+<header class="nav light" id="nav" style="top:66px">
+  <div class="nav-l">
+    <a class="logo" href="./" aria-label="Inyeon home"><img src="img/seal.png" alt=""></a>
+    <nav class="pill" aria-label="Main menu"><a href="./" data-s="top">Home</a><a href="./#faq" data-s="faq">Questions</a></nav>
+  </div>
 </header>
-<main>
-  <section class="unlock-wrap">
-    <p class="eyebrow">Thank you</p>
-    <h1>Open your full reading</h1>
-    <p class="sub">Paste the license key from your Gumroad receipt. Your reading opens on this device right away.</p>
-    <form id="uf" novalidate>
-      <input type="text" id="key" name="key" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" aria-label="License key">
-      <p class="err" id="uerr" role="alert" hidden></p>
-      <button class="btn wide" type="submit" id="go" style="margin-top:16px">Open my reading</button>
-      <p class="fine center">If you entered your birthdays on another device, we will ask for them again. They never leave your browser.</p>
-    </form>
-  </section>
-</main>
+<section class="proc wrap" style="padding-top:120px">
+  <form class="form in" id="uf" novalidate>
+    <span class="lab"><span class="n">(05)</span>Thank you</span>
+    <h3>Open your full reading</h3>
+    <p class="ok" style="margin:0 0 14px">Paste the license key from your Gumroad receipt. Your reading opens on this device right away.</p>
+    <div class="fields">
+      <label for="key">License key</label><input class="w" type="text" id="key" name="key" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
+    </div>
+    <p class="ok bad" id="uerr" role="alert" hidden></p>
+    <button class="btn" type="submit" id="go">Open my reading <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+    <p class="ok">If you entered your birthdays on another device, we will ask for them again. They never leave your browser.</p>
+  </form>
+</section>
 <footer class="foot">
-  <p class="fine">Questions or a refund? Reply to your Gumroad receipt email.</p>
+  <div class="foot-b"><span>© 2026 Inyeon · Questions or a refund? Reply to your Gumroad receipt email.</span><a class="totop" href="./">Home <i><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></a></div>
 </footer>
 <script type="module" src="unlock.mjs"></script>
 </body>
