@@ -140,3 +140,6 @@ details p{color:var(--ink-2);margin-top:10px}
 .share-row{margin-top:22px;text-align:center}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);box-shadow:none}
 .btn.ghost:hover{box-shadow:none;background:var(--paper-2)}
+.top{gap:10px}.brand{margin-right:auto}
+.lang{font:inherit;font-size:14px;padding:6px 28px 6px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.brand{white-space:nowrap}.lang{flex:0 0 auto;max-width:120px}

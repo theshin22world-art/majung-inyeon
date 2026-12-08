@@ -4,6 +4,13 @@ import { computeSaju, computeMatch } from './lib/engine/saju.mjs';
 import { buildPreview } from './lib/report/content.mjs';
 import { rememberUtm, newOrderId, checkoutUrl } from './track.mjs';
 import { W, H, cardModel, shareUrl, drawCard } from './share.mjs';
+import { pickLang, loadLang, t, applyLang, mountSwitcher } from './i18n.mjs';
+
+// 언어: ?lang= → 저장값 → 브라우저 언어. 바꾸면 새로 고침 (대표 지시 #130)
+const LANG = pickLang(location.search, localStorage, navigator.language);
+await loadLang(LANG);
+applyLang(document.body, LANG);
+mountSwitcher(document.querySelector('.top'), LANG, () => location.reload());
 
 const CHECKOUT_URL = '';   // 결제사가 정해지면 결제 주소만 넣는다 (주문번호 CLA- · utm 은 자동으로 붙는다)
 let UTM = {};
@@ -20,19 +27,19 @@ const CITIES = [
   ['Singapore', 'Asia/Singapore'], ['Manila, Philippines', 'Asia/Manila'], ['Hong Kong', 'Asia/Hong_Kong'], ['Seoul, South Korea', 'Asia/Seoul'],
   ['Tokyo, Japan', 'Asia/Tokyo'], ['Sydney, Australia', 'Australia/Sydney'], ['Melbourne, Australia', 'Australia/Melbourne'], ['Auckland, New Zealand', 'Pacific/Auckland'],
 ];
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTHS = t('months', {}, ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']);
 const $ = s => document.querySelector(s);
 const form = $('#f');
 const opt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
 
 for (const p of ['a', 'b']) {
   const m = form[`${p}_m`], d = form[`${p}_d`], y = form[`${p}_y`], tz = form[`${p}_tz`];
-  m.append(opt('', 'Month')); MONTHS.forEach((n, i) => m.append(opt(i + 1, n)));
-  d.append(opt('', 'Day')); for (let i = 1; i <= 31; i++) d.append(opt(i, i));
-  y.append(opt('', 'Year')); for (let i = new Date().getFullYear(); i >= 1930; i--) y.append(opt(i, i));
-  tz.append(opt('', 'Choose a city'));
+  m.append(opt('', t('Month'))); MONTHS.forEach((n, i) => m.append(opt(i + 1, n)));
+  d.append(opt('', t('Day'))); for (let i = 1; i <= 31; i++) d.append(opt(i, i));
+  y.append(opt('', t('Year'))); for (let i = new Date().getFullYear(); i >= 1930; i--) y.append(opt(i, i));
+  tz.append(opt('', t('Choose a city')));
   CITIES.forEach(([name, zone]) => tz.append(opt(zone, name)));
-  const other = document.createElement('optgroup'); other.label = 'Other time zones';
+  const other = document.createElement('optgroup'); other.label = t('Other time zones');
   let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch { zones = []; }
   zones.forEach(z => other.append(opt(z, z.replaceAll('_', ' '))));
   tz.append(other);
@@ -41,18 +48,19 @@ for (const p of ['a', 'b']) {
 
 function readPerson(p, label) {
   const y = +form[`${p}_y`].value, m = +form[`${p}_m`].value, d = +form[`${p}_d`].value, zone = form[`${p}_tz`].value;
-  if (!y || !m || !d) throw new Error(`Please enter the full birth date for ${label}.`);
-  if (!zone) throw new Error(`Please choose where ${label === 'you' ? 'you were' : 'your partner was'} born.`);
-  const t = form[`${p}_unknown`].checked ? '' : form[`${p}_t`].value;
+  const who = label === 'you' ? t('who.you', {}, 'you') : t('who.partner', {}, 'your partner');
+  if (!y || !m || !d) throw new Error(t('err.date', { who }, `Please enter the full birth date for ${who}.`));
+  if (!zone) throw new Error(t('err.zone', { who }, `Please choose where ${label === 'you' ? 'you were' : 'your partner was'} born.`));
+  const tm = form[`${p}_unknown`].checked ? '' : form[`${p}_t`].value;
   const input = { year: y, month: m, day: d, timeZone: zone };
-  if (t) { const [h, mi] = t.split(':').map(Number); input.hour = h; input.minute = mi; }
-  try { return computeSaju(input); } catch { throw new Error(`That date does not exist. Please check the birth date for ${label}.`); }
+  if (tm) { const [h, mi] = tm.split(':').map(Number); input.hour = h; input.minute = mi; }
+  try { return computeSaju(input); } catch { throw new Error(t('err.exists', { who }, `That date does not exist. Please check the birth date for ${who}.`)); }
 }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function renderCard(el, card, who) {
   el.className = `card ${card.element.toLowerCase()}`;
-  el.innerHTML = `<span class="who">${esc(who)}</span><span class="han">${card.han}</span><span class="ko">${card.ko} day pillar</span><h3>${card.title}</h3><p>${card.headline}</p>`;
+  el.innerHTML = `<span class="who">${esc(who)}</span><span class="han">${card.han}</span><span class="ko">${card.ko} ${t('day pillar')}</span><h3>${card.title}</h3><p>${card.headline}</p>`;
 }
 
 form.addEventListener('submit', e => {
@@ -62,18 +70,18 @@ form.addEventListener('submit', e => {
   try { a = readPerson('a', 'you'); b = readPerson('b', 'your partner'); }
   catch (x) { err.textContent = x.message; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
   const match = computeMatch(a, b), pv = buildPreview(a, b, match);
-  const na = form.a_name.value.trim() || 'You', nb = form.b_name.value.trim() || 'Your partner';
+  const na = form.a_name.value.trim() || t('who.you', {}, 'You'), nb = form.b_name.value.trim() || t('who.partner', {}, 'Your partner');
   renderCard($('#cardA'), pv.cards[0], na); renderCard($('#cardB'), pv.cards[1], nb);
   $('#relTitle').textContent = pv.relationTitle; $('#relLine').textContent = pv.oneLine;
   const notes = [];
-  if (!a.timeKnown || !b.timeKnown) notes.push('Birth time missing for at least one of you, so the hour pillar is left out.');
-  if (a.warnings.includes('term_boundary') || b.warnings.includes('term_boundary')) notes.push('One of you was born within minutes of a solar term change. The month pillar could fall on either side.');
+  if (!a.timeKnown || !b.timeKnown) notes.push(t('note.time', {}, 'Birth time missing for at least one of you, so the hour pillar is left out.'));
+  if (a.warnings.includes('term_boundary') || b.warnings.includes('term_boundary')) notes.push(t('note.term', {}, 'One of you was born within minutes of a solar term change. The month pillar could fall on either side.'));
   $('#notes').hidden = !notes.length; $('#notes').textContent = notes.join(' ');
   // 잠긴 목차에 두 사람 이름을 넣는다: 이미 "우리 것" 인 내용이 잠겨 있다고 느끼게 (마케팅 교본 2절 2번)
-  const pair = form.a_name.value.trim() && form.b_name.value.trim() ? `${esc(na)} & ${esc(nb)}` : 'You two';
-  $('#lockedList').innerHTML = pv.lockedSections.map(t => `<li><b>${pair}: ${esc(t)}</b><span>Written from your two charts. It appears after you unlock the report.</span></li>`).join('');
+  const pair = form.a_name.value.trim() && form.b_name.value.trim() ? `${esc(na)} & ${esc(nb)}` : t('You two');
+  $('#lockedList').innerHTML = pv.lockedSections.map(sec => `<li><b>${pair}: ${esc(sec)}</b><span>${t('locked.sub', {}, 'Written from your two charts. It appears after you unlock the report.')}</span></li>`).join('');
   const named = !!(form.a_name.value.trim() && form.b_name.value.trim());
-  $('#paywallTitle').textContent = named ? `Unlock ${na} & ${nb}'s full reading` : 'Unlock your full reading';
+  $('#paywallTitle').textContent = named ? t('paywall.named', { a: na, b: nb }, `Unlock ${na} & ${nb}'s full reading`) : t('paywall.plain', {}, 'Unlock your full reading');
   lastShare = cardModel({ names: [na, nb], cards: pv.cards, score: pv.score, relationTitle: pv.relationTitle });
   $('#shareNote').textContent = '';
   const res = $('#result'); res.hidden = false;
@@ -96,18 +104,18 @@ $('#share').addEventListener('click', async () => {
     const blob = await makeCardBlob();
     const file = new File([blob], 'inyeon-match.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], text: `Our Korean saju match: ${lastShare.score}. What is yours?`, url });
+      await navigator.share({ files: [file], text: t('share.text', { score: lastShare.score }, `Our Korean saju match: ${lastShare.score}. What is yours?`), url });
       return;
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'inyeon-match.png'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    try { await navigator.clipboard.writeText(url); note.textContent = 'Card saved. Link copied too.'; } catch { note.textContent = 'Card saved.'; }
-  } catch (x) { if (x && x.name !== 'AbortError') note.textContent = 'Could not make the card on this browser.'; }
+    try { await navigator.clipboard.writeText(url); note.textContent = t('share.saved', {}, 'Card saved. Link copied too.'); } catch { note.textContent = t('share.saved2', {}, 'Card saved.'); }
+  } catch (x) { if (x && x.name !== 'AbortError') note.textContent = t('share.fail', {}, 'Could not make the card on this browser.'); }
 });
 
 $('#buy').addEventListener('click', () => {
   if (CHECKOUT_URL) { location.href = checkoutUrl(CHECKOUT_URL, { orderId: newOrderId(), utm: UTM }); return; }
-  $('#buyNote').textContent = 'Checkout opens soon. Your preview stays free.';
+  $('#buyNote').textContent = t('buy.soon', {}, 'Checkout opens soon. Your preview stays free.');
 });
 
 // 시험 · 캡처용: ?demo 를 붙이면 예시 값(지어낸 날짜)으로 채우고 결과까지 연다
