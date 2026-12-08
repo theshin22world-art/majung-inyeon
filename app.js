@@ -73,9 +73,11 @@ form.addEventListener('submit', e => {
   let a, b;
   try { a = readPerson('a', 'you'); b = readPerson('b', 'your partner'); }
   catch (x) { err.textContent = x.message; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-  const match = computeMatch(a, b), pv = buildPreview(a, b, match);
   const na = form.a_name.value.trim() || t('who.you', {}, 'You'), nb = form.b_name.value.trim() || t('who.partner', {}, 'Your partner');
+  const match = computeMatch(a, b), pv = buildPreview(a, b, match, [na, nb]);
   renderCard($('#cardA'), pv.cards[0], na); renderCard($('#cardB'), pv.cards[1], nb);
+  $('#free').innerHTML = renderFree(pv, [na, nb]);   // 대표 지시 #188: 무료 결과를 두껍게
+  $('#chapters').innerHTML = renderChapters(pv.chapters);
   $('#relTitle').textContent = pv.relationTitle; $('#relLine').textContent = pv.oneLine;
   const notes = [];
   if (!a.timeKnown || !b.timeKnown) notes.push(t('note.time', {}, 'Birth time missing for at least one of you, so the hour pillar is left out.'));
@@ -90,6 +92,7 @@ form.addEventListener('submit', e => {
   $('.locked').hidden = unlocked;
   const rep = $('#report'); rep.hidden = !unlocked;
   if (unlocked) rep.innerHTML = renderReport(buildReport(a, b, match, [na, nb]));
+  $('#chapters').hidden = unlocked;
   const named = !!(form.a_name.value.trim() && form.b_name.value.trim());
   $('#paywallTitle').textContent = named ? t('paywall.named', { a: na, b: nb }, `Unlock ${na} & ${nb}'s full reading`) : t('paywall.plain', {}, 'Unlock your full reading');
   lastShare = cardModel({ names: [na, nb], cards: pv.cards, score: pv.score, relationTitle: pv.relationTitle });
@@ -99,12 +102,32 @@ form.addEventListener('submit', e => {
   if (!new URLSearchParams(location.search).has('shot')) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
+// 네 기둥 표 (샘플의 .rp .pl 규격)
+const PK = { hour: 'hour', day: 'day', month: 'month', year: 'year' };
+const pillarsHtml = p => `<div class="rp">${['hour', 'day', 'month', 'year'].map(k => `<div class="pl"><span>${esc(t(`pillar.${k}`, {}, PK[k]))}</span>${p[k] ? `<b>${p[k].han[0]}</b><b>${p[k].han[1]}</b>` : '<b>?</b><b>?</b>'}</div>`).join('')}</div>`;
+// 오행 균형 그래프 (샘플의 .prog 진행 막대 규격을 다섯 줄로)
+const barsHtml = bal => `<div class="bars">${bal.bars.map(x => `<div class="prog"><span>${esc(t(`el.${x.element}`, {}, x.element))}</span><i><b style="transform:scaleX(${x.pct / 100})"></b></i><span>${x.n}</span></div>`).join('')}</div>`;
+
+// 무료 결과 본문 (대표 지시 #188): 두 사람의 네 기둥 · 오행 균형 · 일주 성격 · 끌림과 마찰 3편. 글은 전부 content.mjs 에서 나온다
+function renderFree(pv, names) {
+  const person = (i) => {
+    const c = pv.cards[i], bal = pv.balance[i];
+    return `<div class="fp"><h2 class="who-h">${esc(names[i])} <span class="han">${c.han}</span> <span class="small">${esc(c.title)} · ${esc(pv.zodiac[i])}</span></h2>${pillarsHtml(pv.pillars[i])}${barsHtml(bal)}<p>${esc(c.core)}</p><p>${esc(c.love)}</p></div>`;
+  };
+  const secs = pv.free.map(s => `<h2>${esc(s.title)}</h2>${s.body.map(x => `<p>${esc(x)}</p>`).join('')}`).join('');
+  return `<div class="lab">${esc(t('free.title', {}, 'Your two charts, read free'))}</div><div class="fp-grid">${person(0)}${person(1)}</div>${secs}`;
+}
+// 열여섯 장 목차: 첫 문장은 열어 두고, 나머지는 결제 뒤 (샘플의 FAQ 아코디언 .chk .ci 규격)
+function renderChapters(chs) {
+  return `<div class="lab chk-t"><span class="n">(04)</span>${esc(t('chapters.title', {}, 'Sixteen chapters in your full reading'))}</div><div class="chk in chapters">${chs.map(c => `<div class="ci open"><button type="button" aria-expanded="true"><span class="n">${String(c.n).padStart(2, '0')}</span>${esc(c.title)}<span class="pl"></span></button><div class="ex"><p>${esc(c.open)} <b>${esc(t('chapters.more', {}, 'Continues in your full reading.'))}</b></p></div></div>`).join('')}</div>`;
+}
+
 // 전체 리포트 (결제 뒤): 글은 전부 content.mjs 에서만 나온다
-const pillarsHtml = p => `<div class="rp">${['hour', 'day', 'month', 'year'].map(k => `<div class="pl"><span>${k}</span>${p[k] ? `<b>${p[k].han[0]}</b><b>${p[k].han[1]}</b>` : '<b>?</b><b>?</b>'}</div>`).join('')}</div>`;
 function renderReport(r) {
   const sec = (title, body) => `<h2>${esc(title)}</h2>${body.map(x => `<p>${esc(x)}</p>`).join('')}`;
   const people = r.people.map(p => `<h2 class="who-h">${esc(p.name)} <span class="han">${p.han}</span> <span class="small">${esc(p.title)}</span></h2><p>${esc(p.core)}</p><p>${esc(p.love)}</p><p>${esc(p.watch)}</p>${pillarsHtml(p.pillars)}`).join('');
-  return `<div class="lab"><span class="n">(04)</span>${esc(t('Your full reading', {}, 'Your full reading'))}</div>${people}${sec(r.elements.title, r.elements.body)}${sec(r.strengths.title, r.strengths.body)}${sec(r.care.title, r.care.body)}${sec(r.year2027.title, r.year2027.body)}${r.notes.length ? `<p class="note">${esc(r.notes.join(' '))}</p>` : ''}<p class="fine">${esc(r.disclaimer)}</p>`;
+  const chapters = r.chapters.map(c => `<h2><span class="small">${String(c.n).padStart(2, '0')}</span> ${esc(c.title)}</h2>${c.body.map(x => `<p>${esc(x)}</p>`).join('')}`).join('');
+  return `<div class="lab"><span class="n">(04)</span>${esc(t('Your full reading', {}, 'Your full reading'))}</div>${people}${chapters}${r.notes.length ? `<p class="note">${esc(r.notes.join(' '))}</p>` : ''}<p class="fine">${esc(r.disclaimer)}</p>`;
 }
 
 // 공유 점수 카드: 휴대폰은 공유 창(그림 + 주소), 컴퓨터는 그림 내려받기
@@ -130,10 +153,20 @@ $('#share').addEventListener('click', async () => {
   } catch (x) { if (x && x.name !== 'AbortError') note.textContent = t('share.fail', {}, 'Could not make the card on this browser.'); }
 });
 
-$('#buy').addEventListener('click', () => {
-  if (CHECKOUT_URL) { location.href = checkoutUrl(CHECKOUT_URL, { orderId: newOrderId(), utm: UTM }); return; }
-  $('#buyNote').textContent = t('buy.soon', {}, 'Checkout opens soon. Your preview stays free.');
-});
+// 자체 주문서 (대표 지시 #192): 우리 디자인의 주문서 창 안에 Gumroad 카드 입력창을 띄운다. 카드 정보는 Gumroad 창 안에서만 다룬다
+const order = $('#order');
+function openOrder() {
+  if (!CHECKOUT_URL) { $('#buyNote').textContent = t('buy.soon', {}, 'Checkout opens soon. Your preview stays free.'); return; }
+  const url = checkoutUrl(CHECKOUT_URL, { orderId: newOrderId(), utm: UTM }) + '&wanted=true';
+  const fr = $('#orderFrame'); if (fr.src !== url) fr.src = url;
+  $('#orderPair').textContent = $('#paywallTitle').textContent;
+  order.hidden = false; requestAnimationFrame(() => order.classList.add('open'));
+  document.body.style.overflow = 'hidden';
+}
+function closeOrder() { order.classList.remove('open'); document.body.style.overflow = ''; setTimeout(() => { order.hidden = true; }, 400); }
+$('#buy').addEventListener('click', openOrder);
+$('#orderX').addEventListener('click', closeOrder);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !order.hidden) closeOrder(); });
 
 // 결제 뒤 돌아왔을 때(?unlocked) 또는 키가 있을 때: 남겨 둔 입력으로 바로 결과를 연다
 if (savedKey(localStorage)) {

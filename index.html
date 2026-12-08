@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inyeon: Korean Saju compatibility for two</title>
 <meta name="description" content="Enter two birthdays and get your Korean Saju compatibility reading in 60 seconds.">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -142,15 +142,16 @@
   </div>
   <p class="ok" id="notes" hidden></p>
 
+  <div class="report free" id="free"></div>
   <div class="report" id="report" hidden></div>
+  <div id="chapters"></div>
   <div class="locked">
-    <div class="lab chk-t"><span class="type" data-t="In your full reading"></span></div>
-    <div class="svc-grid" id="lockedList" aria-hidden="true"></div>
+    <div class="svc-grid" id="lockedList" aria-hidden="true" hidden></div>
     <div class="step open">
-      <div class="step-h"><span class="n">04</span><h3 id="paywallTitle">Unlock your full reading</h3><span class="m">$9.99</span></div>
+      <div class="step-h"><span class="n">05</span><h3 id="paywallTitle">Unlock your full reading</h3><span class="m">$9.99</span></div>
       <div class="step-b"><div>
         <div class="step-c one">
-          <p>Five more sections written from your two charts, plus a card with all your pillars. Opens right after checkout with the license key in your receipt.</p>
+          <p>All sixteen chapters written from your two charts, plus a card with all your pillars. Opens right after checkout with the license key in your receipt.</p>
           <div class="step-f">
             <span><small>One payment</small><b>$9.99, no subscription</b></span>
             <span><small>Not happy?</small><b>Reply for a full refund</b></span>
@@ -167,7 +168,7 @@
   <div class="rv">
     <div class="lab"><span class="n">(04)</span><span class="type" data-t="Inside the full reading"></span></div>
     <div class="sec-head">
-      <h2 class="h2"><span class="ln">Six parts,</span><span class="ln g">all from your two charts.</span></h2>
+      <h2 class="h2"><span class="ln">Sixteen chapters,</span><span class="ln g">all from your two charts.</span></h2>
       <p class="up">Nothing generic. Every line is written from the eight characters of each of you.</p>
     </div>
   </div>
@@ -221,6 +222,28 @@
   <div class="foot-b"><span>© 2026 Inyeon</span><a class="totop" href="#top">Back to top <i><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></a></div>
 </footer>
 
-<script type="module" src="app.js?v=5"></script>
+<div class="menu order" id="order" role="dialog" aria-modal="true" aria-label="Your order" hidden>
+  <button class="x" id="orderX" aria-label="Close order"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="step open order-card">
+    <div class="step-h"><span class="n">05</span><h3 id="orderTitle">Your full reading</h3><span class="m">$9.99</span></div>
+    <div class="step-b"><div>
+      <div class="step-c order-c">
+        <div class="order-sum">
+          <span class="lab" id="orderPair">You two</span>
+          <p>Sixteen chapters written from your two charts, plus the full chart card. Opens right after checkout with the license key in your receipt.</p>
+          <div class="step-f">
+            <span><small>One payment</small><b>$9.99, no subscription</b></span>
+            <span><small>Not happy?</small><b>Reply for a full refund</b></span>
+          </div>
+          <p class="ok">Card details go to Gumroad, our payment partner. Birth details never leave your browser.</p>
+          <p class="ok"><a href="unlock">I already have a license key</a></p>
+        </div>
+        <div class="order-pay"><iframe id="orderFrame" title="Checkout" loading="lazy" allow="payment"></iframe></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>

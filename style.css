@@ -491,3 +491,64 @@ body { background:var(--bg) var(--hanji); }
 /* 기점 교차 검토(#178) 반영: 첫 화면 버튼 옆에 예시 커플 링크 (상대 생일을 모르는 방문자용) */
 .hero .hero-demo{display:block;margin-top:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:4px}
 .hero .hero-demo:hover{color:var(--navy)}
+
+/* 대표 지시 #188 (2026-12-08): 무료 결과 두껍게. 샘플 부품(.report · .rp .pl · .prog · .chk .ci)만 쓰고 색은 변수만 */
+.report.free{margin-top:clamp(28px,3vw,44px)}
+.report .fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.6vw,40px) clamp(24px,3vw,48px)}
+.report .fp h2.who-h{margin-top:0}
+.report .fp p{font-size:clamp(15px,1.15vw,18px)}
+.report .bars{margin-top:16px;max-width:420px}
+.report .prog{color:var(--ink2);margin-bottom:8px}
+.report .prog span:first-child{width:64px}
+.report .prog span:last-child{width:14px;text-align:right}
+.report .prog i{background:var(--line);height:4px;border-radius:4px}
+.report .prog i b{background:var(--navy);transition:transform 1.2s var(--ease)}
+.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chapters .ci .ex>p b{color:var(--ink);font-weight:600}
+.chapters .ci button{pointer-events:none}
+.chapters .ci button .pl{display:none}
+.locked .step{margin-top:clamp(28px,3vw,44px)}
+@media(max-width:900px){.report .fp-grid,.chapters{grid-template-columns:1fr}}
+
+/* 대표 지시 #192 (2026-12-08): 자체 주문서 창. 샘플의 덮개(.menu) + 단계 카드(.step) 부품만 */
+.menu.order{display:block;padding:clamp(16px,3vw,40px);overflow:auto;background:rgba(246,241,232,.96)}
+.menu.order[hidden]{display:none}
+.order-card{max-width:1100px;margin:clamp(40px,6vh,72px) auto 0;background:var(--panel)}
+.order-card .step-h{padding:22px 0 10px}
+.order-c{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}
+.order-sum{display:flex;flex-direction:column;gap:14px}
+.order-sum .lab{display:block}
+.order-sum .step-f{flex-wrap:wrap;gap:16px 28px}
+.order-sum .ok{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--ink2)}
+.order-sum .ok a{text-decoration:underline;text-underline-offset:4px}
+.order-pay iframe{width:100%;height:min(760px,78vh);border:0;border-radius:12px;background:#fff}
+@media(max-width:900px){.order-c{grid-template-columns:1fr}.order-card{margin-top:52px}.order-pay iframe{height:70vh}}
+.menu.order a{font-size:inherit;font-weight:inherit;letter-spacing:inherit;padding:0;border:0}
+
+/* 대표 지시 #190 (2026-12-08): 2호 화면(b.html). 고민 칩(.age-c 부품) · 게이지(.prog) · 조심할 것(.scard) · 하단 고정 결제 줄 */
+.concerns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.concerns button{font:inherit;font-size:13px;font-weight:600;letter-spacing:.02em;padding:9px 14px;border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.concerns button.on{background:var(--navy);color:#fff}
+.concern-line{margin:0 0 18px;font-size:14px;letter-spacing:0;text-transform:none}
+.concern-line b{color:var(--navy)}
+.score-row.diag{grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,48px)}
+.gauges{max-width:none;margin:0}
+.gauges .prog{margin-bottom:10px}
+.gauges .prog span:first-child{width:88px}
+.gauges .prog span:last-child{width:28px;text-align:right}
+.gauges .prog i{background:var(--line);height:6px;border-radius:6px}
+.gauges .prog i b{background:var(--navy);transition:transform 1.2s var(--ease)}
+.watch{margin-top:clamp(36px,4vw,56px)}
+.watch .watch-h{font-size:clamp(24px,2.6vw,40px);margin:0 0 20px}
+.watch .scard.blur{filter:blur(9px);opacity:.45;pointer-events:none;user-select:none}
+.watch .ok{margin-top:12px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);box-shadow:0 -8px 30px rgba(0,0,0,.08);padding:10px clamp(16px,3vw,40px) max(10px,env(safe-area-inset-bottom,0px))}
+.sticky[hidden]{display:none}
+.sticky-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sticky-in small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--ink2)}
+.sticky-in b{font-size:14px;font-weight:650}
+body.has-sticky{padding-bottom:84px}
+@media(max-width:900px){.score-row.diag{grid-template-columns:1fr}.sticky-in span{display:none}.sticky .btn{width:100%;justify-content:center}}
+.watch .scard.blur{filter:none;opacity:1;transform:none}
+.watch .scard.blur p{filter:blur(7px);user-select:none}
+.hero .concerns button{color:var(--ink)}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inyeon: Read your two charts before you decide</title>
+<meta name="description" content="Pick what is on your mind, enter two birthdays, and see what your Korean Saju charts already know. Free diagnosis in 60 seconds.">
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+
+<div class="topbar" id="top">
+  <div class="l">Seoul, Korea<span>\</span>Korean Saju for two<span>\</span><span class="crew" style="margin:0;color:inherit"><i class="dot"></i>Free preview in 60 seconds</span></div>
+  <div class="r"><span class="txt">Full reading<b>$9.99</b></span></div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav-l">
+    <a class="logo" href="#top" aria-label="Inyeon home"><img src="img/seal.png" alt=""></a>
+    <nav class="pill" aria-label="Main menu">
+      <a href="#top" data-s="top" class="on">Home</a>
+      <a href="#about" data-s="about">How it works</a>
+      <a href="#inside" data-s="inside">Full reading</a>
+      <a href="#faq" data-s="faq">Questions</a>
+      <button class="burger" id="burger" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </nav>
+  </div>
+  <a class="book" href="#start">Start free <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</header>
+<div class="menu" id="menu">
+  <button class="x" id="menuX" aria-label="Close menu"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a href="#top">Home</a><a href="#about">How it works</a><a href="#inside">Full reading</a><a href="#faq">Questions</a><a href="#start">Start free</a>
+</div>
+
+<section class="hero" id="hero" aria-label="Intro">
+  <img class="hero-art hero-birds" src="img/cranes.png" alt="">
+  <img class="hero-art hero-cloud-left" src="img/cloud-l.png" alt="">
+  <img class="hero-art hero-cloud-right" src="img/cloud-r.png" alt="">
+  <img class="hero-art hero-wall" src="img/hanok.png" alt="">
+  <img class="hero-art hero-seal" src="img/seal.png" alt="">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1 class="h1"><span class="ln"><span>Your two charts already know.</span></span><span class="ln"><span class="g">Read them before you decide.</span></span></h1>
+      <p class="hero-lede fx d1">Pick what is on your mind, then two birthdays. In 60 seconds: a score, three gauges, and what to watch. No card, no sign up.</p>
+      <div class="age-c concerns fx d2" id="concerns" aria-label="What is on your mind"></div>
+      <a class="btn fx d2" href="#start">Start the free diagnosis <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="hero-demo lab fx d2" href="./b?demo#result">See a sample couple first</a>
+    </div>
+    <div class="reel-box fx d3">
+      <div class="prog"><span id="pn">01</span><i><b id="pb"></b></i><span>03</span></div>
+      <div class="cards"><div class="cards-track" id="track">
+        <button class="hcard on" type="button"><img src="img/seal.png" alt=""><span><b>Pick your question</b><small>Right for each other, why we fight, is this going anywhere, should I say yes.</small></span></button>
+        <button class="hcard" type="button"><img src="img/cranes.png" alt=""><span><b>Two birthdays</b><small>Date, time if you know it, and the city where each of you was born.</small></span></button>
+        <button class="hcard" type="button"><img src="img/cloud-r.png" alt=""><span><b>Your diagnosis</b><small>Score, three gauges, the things to watch, and sixteen chapters with their first lines open.</small></span></button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about wrap" id="about">
+  <div class="about-g">
+    <div class="lab"><span class="n">(01)</span><span class="type" data-t="How it works"></span></div>
+    <p class="state" id="state">In Korea, families read two charts <b>before an engagement.</b> The reading is called gunghap. It takes each birth moment, turns it into eight characters, and compares the two sets. <b>We do the same calculation,</b> in your browser, from the real solar calendar.</p>
+  </div>
+  <div class="certs up">
+    <span class="lab">Before you pay, you will already have</span>
+    <ul>
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your score and three gauges</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Both charts, all pillars, element balance</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The first thing to watch, in full</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The first line of all sixteen chapters</li>
+    </ul>
+  </div>
+</section>
+
+<section class="proc wrap" id="start">
+  <div class="cta-grid">
+    <div class="frame up" id="frame">
+      <div class="photo"><img src="img/hanok.png" alt=""></div>
+      <div class="frame-c in">
+        <div class="lab"><span class="n">(02)</span>Start with your birthdays</div>
+        <h2 class="h2"><span class="ln">Two birthdays.</span><span class="ln g">One reading.</span></h2>
+        <p>Takes about a minute. Your partner's time of birth is optional. Birth details stay in your browser. We never store them.</p>
+        <div class="call-us"><small>Free preview first</small><b>No card needed</b><small>Full reading $9.99. Not happy? Reply for a full refund.</small></div>
+      </div>
+    </div>
+    <form class="form in up" id="f" novalidate>
+      <span class="lab">Free preview</span>
+      <h3>Reveal our reading</h3>
+      <div class="age-c" style="margin:0 0 14px"><a href="./?demo">Try a sample couple first</a></div>
+      <div class="fields">
+        <span class="lab who">You</span>
+        <label for="a_name">First name</label><input class="w" id="a_name" name="a_name" maxlength="24" autocomplete="off" placeholder="Your first name (optional)">
+        <div class="r3">
+          <label for="a_m">Month</label><select id="a_m" name="a_m" required></select>
+          <label for="a_d">Day</label><select id="a_d" name="a_d" required></select>
+          <label for="a_y">Year</label><select id="a_y" name="a_y" required></select>
+        </div>
+        <label for="a_t">Time of birth</label><input type="time" id="a_t" name="a_t">
+        <label for="a_tz">Born in</label><select id="a_tz" name="a_tz" required></select>
+        <div class="age-c w"><label><input type="checkbox" name="a_unknown">I do not know the time</label></div>
+
+        <span class="lab who">Your partner</span>
+        <label for="b_name">First name</label><input class="w" id="b_name" name="b_name" maxlength="24" autocomplete="off" placeholder="Partner's first name (optional)">
+        <div class="r3">
+          <label for="b_m">Month</label><select id="b_m" name="b_m" required></select>
+          <label for="b_d">Day</label><select id="b_d" name="b_d" required></select>
+          <label for="b_y">Year</label><select id="b_y" name="b_y" required></select>
+        </div>
+        <label for="b_t">Time of birth</label><input type="time" id="b_t" name="b_t">
+        <label for="b_tz">Born in</label><select id="b_tz" name="b_tz" required></select>
+        <div class="age-c w"><label><input type="checkbox" name="b_unknown">I do not know the time</label></div>
+      </div>
+      <p class="ok bad" id="err" role="alert" hidden></p>
+      <button class="btn" type="submit">Reveal our reading <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+      <p class="ok">Free preview. No card needed to see your score.</p>
+    </form>
+  </div>
+</section>
+
+<section class="svc wrap" id="result" hidden>
+  <div class="rv">
+    <div class="lab"><span class="n">(03)</span><span class="type" data-t="Your diagnosis"></span></div>
+    <div class="sec-head">
+      <h2 class="h2"><span class="ln" id="relTitle"></span><span class="ln g" id="diagState"></span></h2>
+      <p class="up" id="relLine"></p>
+    </div>
+  </div>
+  <p class="ok concern-line" id="concernLine" hidden></p>
+  <div class="stats score-row diag">
+    <div class="stat"><div class="num" id="scoreNum"></div><small>Saju match score<br>out of 100</small></div>
+    <div class="bars gauges" id="gauges"></div>
+    <div><button class="btn" id="share" type="button">Share our score card <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button><p class="ok" id="shareNote" aria-live="polite" style="margin:8px 0 0"></p></div>
+  </div>
+  <p class="ok" id="notes" hidden></p>
+  <div class="svc-grid">
+    <article class="scard" id="cardA"></article>
+    <article class="scard" id="cardB"></article>
+  </div>
+
+  <div class="watch">
+    <div class="lab chk-t"><span class="n">(04)</span>Things to watch</div>
+    <h2 class="h2 watch-h" id="watchCount"></h2>
+    <div class="svc-grid" id="watchList"></div>
+    <p class="ok" id="watchMore"></p>
+  </div>
+
+  <div class="report free" id="free"></div>
+  <div class="report" id="report" hidden></div>
+  <div id="chapters"></div>
+  <div class="locked">
+    <div class="svc-grid" id="lockedList" aria-hidden="true" hidden></div>
+    <div class="step open">
+      <div class="step-h"><span class="n">05</span><h3 id="paywallTitle">Unlock your full reading</h3><span class="m">$9.99</span></div>
+      <div class="step-b"><div>
+        <div class="step-c one">
+          <p>All sixteen chapters, every thing to watch, and the full chart card. Written from your two charts, not from a template. Opens right after checkout with the license key in your receipt.</p>
+          <div class="step-f">
+            <span><small>One payment</small><b>$9.99, no subscription</b></span>
+            <span><small>Not happy?</small><b>Reply for a full refund</b></span>
+            <button class="btn" id="buy" type="button">Unlock the full report <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+          </div>
+        </div>
+      </div></div>
+    </div>
+    <p class="ok" id="buyNote">One payment. Opens right after checkout. Not happy? Reply for a full refund.</p>
+  </div>
+</section>
+
+<div class="sticky" id="sticky" hidden>
+  <div class="sticky-in">
+    <span><small>Sixteen chapters, one payment</small><b>$9.99, full refund if not happy</b></span>
+    <button class="btn" id="stickyBuy" type="button">Unlock the full report <svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+  </div>
+</div>
+
+<section class="svc wrap" id="faq">
+  <div class="rv">
+    <div class="lab"><span class="n">(05)</span><span class="type" data-t="Questions"></span></div>
+    <div class="sec-head">
+      <h2 class="h2"><span class="ln">Before you</span><span class="ln g">enter two birthdays.</span></h2>
+      <p class="up">Short answers. Reply to your receipt email if you need more.</p>
+    </div>
+  </div>
+  <div class="chk" id="chk">
+    <div class="ci"><button type="button" aria-expanded="false"><span class="n">01</span>Is this the same as a Chinese zodiac match?<span class="pl"></span></button><div class="ex"><p>No. The zodiac animal is only one of eight characters in a Saju chart. We read all of the ones your birth data allows.</p></div></div>
+    <div class="ci" style="transition-delay:60ms"><button type="button" aria-expanded="false"><span class="n">02</span>What if I do not know a birth time?<span class="pl"></span></button><div class="ex"><p>You still get a reading from the year, month, and day pillars. We leave the hour pillar out and tell you so.</p></div></div>
+    <div class="ci" style="transition-delay:120ms"><button type="button" aria-expanded="false"><span class="n">03</span>How is the chart calculated?<span class="pl"></span></button><div class="ex"><p>We convert each birth moment to the sun's position and use the traditional solar terms, with time zone and daylight saving time taken into account. If someone was born within minutes of a solar term change, we flag it.</p></div></div>
+    <div class="ci" style="transition-delay:180ms"><button type="button" aria-expanded="false"><span class="n">04</span>Can I get a refund?<span class="pl"></span></button><div class="ex"><p>Yes. Reply to your receipt email and we refund you in full.</p></div></div>
+    <div class="ci" style="transition-delay:240ms"><button type="button" aria-expanded="false"><span class="n">05</span>Is this a prediction?<span class="pl"></span></button><div class="ex"><p>No. Saju is a traditional way of reflecting on personality and relationships. It is for enjoyment and self reflection, and it is not advice about health, money, or legal matters.</p></div></div>
+    <div class="ci" style="transition-delay:300ms"><button type="button" aria-expanded="false"><span class="n">06</span>Do you keep our birthdays?<span class="pl"></span></button><div class="ex"><p>No. The chart is calculated in your browser. Birth details are never sent to us.</p></div></div>
+    <div class="ci" style="transition-delay:360ms"><button type="button" aria-expanded="false"><span class="n">07</span>Why did a free AI chatbot give me a different chart?<span class="pl"></span></button><div class="ex"><p>Most chatbots guess from the calendar date and skip solar terms, time zones, and daylight saving time. We compute the sun's position for your exact birth moment, so a chart near a solar term boundary can come out differently.</p></div></div>
+  </div>
+</section>
+
+<div class="trust wrap" id="trust">
+  <div class="tr"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><div><small>Privacy</small><b>Birth details stay in your browser</b></div></div>
+  <div class="tr"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><small>Refunds</small><b>Reply to your receipt, full refund</b></div></div>
+  <div class="tr"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><small>Delivery</small><b>Opens right after checkout</b></div></div>
+</div>
+
+<footer class="foot">
+  <div class="foot-t rv">
+    <h2 class="h2"><span class="ln">Inyeon means the tie</span><span class="ln g">that brings two people together.</span></h2>
+    <nav aria-label="Footer menu"><a href="#about">How it works</a><a href="#inside">Full reading</a><a href="#faq">Questions</a><a href="#start">Start free</a><a href="unlock">I have a license key</a><a href="./">Classic edition</a></nav>
+  </div>
+  <div class="info up">
+    <div><small>Price</small><span>$9.99, one payment<br>No subscription</span></div>
+    <div><small>Delivery</small><span>License key in your receipt<br>Opens on this site</span></div>
+    <div><small>Refunds</small><span>Reply to your receipt email<br>Full refund</span></div>
+    <div><small>Note</small><span>For reflection and enjoyment<br>Not advice about health, money, or legal matters</span></div>
+  </div>
+  <div class="mark" id="mark" aria-hidden="true" data-t="인연 Inyeon"></div>
+  <div class="foot-b"><span>© 2026 Inyeon</span><a class="totop" href="#top">Back to top <i><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></a></div>
+</footer>
+
+<div class="menu order" id="order" role="dialog" aria-modal="true" aria-label="Your order" hidden>
+  <button class="x" id="orderX" aria-label="Close order"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="step open order-card">
+    <div class="step-h"><span class="n">05</span><h3 id="orderTitle">Your full reading</h3><span class="m">$9.99</span></div>
+    <div class="step-b"><div>
+      <div class="step-c order-c">
+        <div class="order-sum">
+          <span class="lab" id="orderPair">You two</span>
+          <p>Sixteen chapters written from your two charts, plus the full chart card. Opens right after checkout with the license key in your receipt.</p>
+          <div class="step-f">
+            <span><small>One payment</small><b>$9.99, no subscription</b></span>
+            <span><small>Not happy?</small><b>Reply for a full refund</b></span>
+          </div>
+          <p class="ok">Card details go to Gumroad, our payment partner. Birth details never leave your browser.</p>
+          <p class="ok"><a href="unlock">I already have a license key</a></p>
+        </div>
+        <div class="order-pay"><iframe id="orderFrame" title="Checkout" loading="lazy" allow="payment"></iframe></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<script type="module" src="b.js?v=1"></script>
+<script type="module" src="app.js?v=6"></script>
+</body>
+</html>
