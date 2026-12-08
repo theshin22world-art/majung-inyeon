@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inyeon: open your full reading</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="brand-han">인연</span><span class="brand-en">Inyeon</span></a>
+</header>
+<main>
+  <section class="unlock-wrap">
+    <p class="eyebrow">Thank you</p>
+    <h1>Open your full reading</h1>
+    <p class="sub">Paste the license key from your Gumroad receipt. Your reading opens on this device right away.</p>
+    <form id="uf" novalidate>
+      <input type="text" id="key" name="key" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" aria-label="License key">
+      <p class="err" id="uerr" role="alert" hidden></p>
+      <button class="btn wide" type="submit" id="go" style="margin-top:16px">Open my reading</button>
+      <p class="fine center">If you entered your birthdays on another device, we will ask for them again. They never leave your browser.</p>
+    </form>
+  </section>
+</main>
+<footer class="foot">
+  <p class="fine">Questions or a refund? Reply to your Gumroad receipt email.</p>
+</footer>
+<script type="module" src="unlock.mjs"></script>
+</body>
+</html>

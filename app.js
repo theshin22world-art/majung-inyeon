@@ -1,7 +1,8 @@
 // 판매 화면 동작: 생일 입력 → 계산(브라우저 안에서) → 무료 맛보기 → 결제 벽
 // 결제는 아직 연결하지 않았다. 결제사가 정해지면 CHECKOUT_URL 만 넣는다 (주문에 팀 코드 CLA 를 붙인다).
 import { computeSaju, computeMatch } from './lib/engine/saju.mjs';
-import { buildPreview } from './lib/report/content.mjs';
+import { buildPreview, buildReport } from './lib/report/content.mjs';
+import { savedKey } from './verify.mjs';
 import { rememberUtm, newOrderId, checkoutUrl } from './track.mjs';
 import { W, H, cardModel, shareUrl, drawCard } from './share.mjs';
 import { pickLang, loadLang, t, applyLang, mountSwitcher } from './i18n.mjs';
@@ -80,6 +81,12 @@ form.addEventListener('submit', e => {
   // 잠긴 목차에 두 사람 이름을 넣는다: 이미 "우리 것" 인 내용이 잠겨 있다고 느끼게 (마케팅 교본 2절 2번)
   const pair = form.a_name.value.trim() && form.b_name.value.trim() ? `${esc(na)} & ${esc(nb)}` : t('You two');
   $('#lockedList').innerHTML = pv.lockedSections.map(sec => `<li><b>${pair}: ${esc(sec)}</b><span>${t('locked.sub', {}, 'Written from your two charts. It appears after you unlock the report.')}</span></li>`).join('');
+  // 입력을 이 브라우저에 남긴다 (결제 뒤 /unlock 에서 돌아왔을 때 다시 묻지 않으려고). 서버로는 가지 않는다.
+  try { localStorage.setItem('inyeon_inputs', JSON.stringify(Object.fromEntries(['a_name','a_m','a_d','a_y','a_t','a_tz','a_unknown','b_name','b_m','b_d','b_y','b_t','b_tz','b_unknown'].map(k => [k, form[k].type === 'checkbox' ? form[k].checked : form[k].value])))); } catch {}
+  const unlocked = !!savedKey(localStorage);
+  $('.locked').hidden = unlocked;
+  const rep = $('#report'); rep.hidden = !unlocked;
+  if (unlocked) rep.innerHTML = renderReport(buildReport(a, b, match, [na, nb]));
   const named = !!(form.a_name.value.trim() && form.b_name.value.trim());
   $('#paywallTitle').textContent = named ? t('paywall.named', { a: na, b: nb }, `Unlock ${na} & ${nb}'s full reading`) : t('paywall.plain', {}, 'Unlock your full reading');
   lastShare = cardModel({ names: [na, nb], cards: pv.cards, score: pv.score, relationTitle: pv.relationTitle });
@@ -89,6 +96,14 @@ form.addEventListener('submit', e => {
   requestAnimationFrame(() => { $('#ringFg').style.strokeDashoffset = String(326.7 * (1 - pv.score / 100)); });
   if (!new URLSearchParams(location.search).has('shot')) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
+
+// 전체 리포트 (결제 뒤): 글은 전부 content.mjs 에서만 나온다
+const pillarsHtml = p => `<div class="rp">${['hour', 'day', 'month', 'year'].map(k => `<div class="pl"><span>${k}</span>${p[k] ? `<b>${p[k].han[0]}</b><b>${p[k].han[1]}</b>` : '<b>?</b><b>?</b>'}</div>`).join('')}</div>`;
+function renderReport(r) {
+  const sec = (title, body) => `<h2>${esc(title)}</h2>${body.map(x => `<p>${esc(x)}</p>`).join('')}`;
+  const people = r.people.map(p => `<h2 class="who-h">${esc(p.name)} <span class="han">${p.han}</span> <span class="fine" style="margin:0">${esc(p.title)}</span></h2><p>${esc(p.core)}</p><p>${esc(p.love)}</p><p>${esc(p.watch)}</p>${pillarsHtml(p.pillars)}`).join('');
+  return `<p class="eyebrow center">Your full reading</p>${people}${sec(r.elements.title, r.elements.body)}${sec(r.strengths.title, r.strengths.body)}${sec(r.care.title, r.care.body)}${sec(r.year2027.title, r.year2027.body)}${r.notes.length ? `<p class="note">${esc(r.notes.join(' '))}</p>` : ''}<p class="fine">${esc(r.disclaimer)}</p>`;
+}
 
 // 공유 점수 카드: 휴대폰은 공유 창(그림 + 주소), 컴퓨터는 그림 내려받기
 let lastShare = null;
@@ -117,6 +132,14 @@ $('#buy').addEventListener('click', () => {
   if (CHECKOUT_URL) { location.href = checkoutUrl(CHECKOUT_URL, { orderId: newOrderId(), utm: UTM }); return; }
   $('#buyNote').textContent = t('buy.soon', {}, 'Checkout opens soon. Your preview stays free.');
 });
+
+// 결제 뒤 돌아왔을 때(?unlocked) 또는 키가 있을 때: 남겨 둔 입력으로 바로 결과를 연다
+if (savedKey(localStorage)) {
+  try {
+    const saved = JSON.parse(localStorage.getItem('inyeon_inputs') || 'null');
+    if (saved) { for (const [k, v] of Object.entries(saved)) { if (form[k]) { if (form[k].type === 'checkbox') form[k].checked = !!v; else form[k].value = v; } } form.a_t.disabled = form.a_unknown.checked; form.b_t.disabled = form.b_unknown.checked; form.requestSubmit(); }
+  } catch {}
+}
 
 // 시험 · 캡처용: ?demo 를 붙이면 예시 값(지어낸 날짜)으로 채우고 결과까지 연다
 if (new URLSearchParams(location.search).has('demo')) {
