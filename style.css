@@ -432,3 +432,29 @@ body { background:var(--bg) var(--hanji); }
   .fields .r3{grid-template-columns:1.3fr .8fr 1fr}
   .score-row{grid-template-columns:1fr}
 }
+
+/* ===== 대표 지시 (2026-12-09): 모든 요소의 외곽선 테두리 제거 · 입력 상자는 샘플(사진1)처럼 회색 판 + 흰 입력칸 · PC 는 가로 70% · 폰 로고 · 메뉴는 바탕 상자 없이 ===== */
+.topbar,.nav .logo,.nav.light .logo,.nav .pill,.nav.light .pill,.nav .book,.nav.light .book,.lang,
+.hero .hcard,.hero .hcard.on,.scard,.tr,.quote,.form,.form input,.age-c button,.age-c a,.age-c label,
+.fields input,.fields select,.photo,.scard .han,.report .rp .pl,.certs,.svc,.proc,.step,.step-f,.menu a{border:0}
+.age-c label:has(input:checked),.age-c a:hover{border:0}
+.form{background:#f2f3f5}
+.fields input,.fields select,.age-c label,.age-c a{background:#fff}
+.age-c label:has(input:checked),.age-c a:hover{background:var(--navy)}
+.fields input:focus,.fields select:focus{box-shadow:0 0 0 2px var(--navy)}
+.nav .logo{background:transparent;backdrop-filter:none}
+@media (min-width:1200px){
+  html{background:var(--bg) var(--hanji)}
+  body{width:70%;margin-inline:auto}
+  .nav{left:calc(15% + var(--hp));right:calc(15% + var(--hp))}
+}
+@media (max-width:759px){
+  .frame{border:0}
+  .nav .logo,.nav .pill,.nav.light .pill{background:transparent;border:0;padding:0;backdrop-filter:none}
+  .burger{width:44px;height:44px}
+  .burger svg{width:24px;height:24px}
+}
+@media (min-width:1200px){
+  .cta-grid{grid-template-columns:minmax(0,.5fr) minmax(0,1fr)}
+  .frame-c .h2{font-size:clamp(30px,2.4vw,44px)}
+}
