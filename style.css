@@ -383,6 +383,8 @@ body { background:var(--bg) var(--hanji); }
 .fields .age-c label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
 .frame .call-us{margin-top:28px}
 .photo img{position:absolute;right:0;bottom:0;width:min(100%,520px);height:auto}
+.age-c a{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:550;transition:.3s;display:inline-flex;align-items:center;gap:8px}
+.age-c a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 .age-c label{padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:550;transition:.3s;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .age-c label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
 .age-c input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
