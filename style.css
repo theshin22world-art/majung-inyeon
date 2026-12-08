@@ -458,3 +458,32 @@ body { background:var(--bg) var(--hanji); }
   .cta-grid{grid-template-columns:minmax(0,.5fr) minmax(0,1fr)}
   .frame-c .h2{font-size:clamp(30px,2.4vw,44px)}
 }
+
+/* ===== 대표 지시 (2026-12-09): 작은 화면(폰)에서는 글자를 2pt(약 2.5px) 작게 ===== */
+@media (max-width:759px){
+  body{font-size:13.5px}
+  .lab,.topbar,.prog,.scard .meta,.tags span,.quote footer,.call-us small,.tr small,.lang,.svc .ok,.report .who-h .small,.report .fine,.report .note,.step-h .m{font-size:10.5px}
+  .pill a,.book,.hcard b,.btn{font-size:11px}
+  .hcard small,.stat small,.ci button .n,.step-h .n,.age .lab,.form .ok,.scard .who,.foot-b{font-size:10px}
+  .step-f small,.info small,.report .rp .pl span{font-size:9.5px}
+  .sec-head p,.ci button,.tr b,.info span{font-size:12.5px}
+  .certs li,.scard p,.step-f b{font-size:12px}
+  .ci .ex>p,.age-c button,.age-c a,.age-c label,.totop{font-size:11.5px}
+  .foot nav a{font-size:13.5px}
+  .hero .h1,.h1{font-size:clamp(27px,9.5vw,46px)}
+  .h2{font-size:clamp(30px,4vw,68px)}
+  .state{font-size:clamp(21px,3.5vw,58px)}
+  .num{font-size:clamp(36px,5vw,84px)}
+  .scard h3{font-size:clamp(16px,1.55vw,24px)}
+  .step-h h3,.report h2{font-size:clamp(19px,2.2vw,36px)}
+  .step-c p,.report p{font-size:clamp(14px,1.35vw,21px)}
+  .quote p{font-size:clamp(16px,1.6vw,25px)}
+  .frame-c .h2{font-size:clamp(28px,3.6vw,60px)}
+  .frame-c>p,.hero .hero-lede{font-size:clamp(13px,1.15vw,18px)}
+  .call-us b{font-size:clamp(23px,2.4vw,38px)}
+  .form h3{font-size:clamp(19px,2vw,32px)}
+  .scard .han{font-size:clamp(30px,3vw,48px)}
+  .report .rp .pl b{font-size:25px}
+  .menu a{font-size:27px}
+  /* 입력칸은 16px 유지: 아이폰은 16px 보다 작으면 입력할 때 화면이 저절로 확대된다 */
+}
