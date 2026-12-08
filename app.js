@@ -3,6 +3,7 @@
 import { computeSaju, computeMatch } from './lib/engine/saju.mjs';
 import { buildPreview } from './lib/report/content.mjs';
 import { rememberUtm, newOrderId, checkoutUrl } from './track.mjs';
+import { W, H, cardModel, shareUrl, drawCard } from './share.mjs';
 
 const CHECKOUT_URL = '';   // 결제사가 정해지면 결제 주소만 넣는다 (주문번호 CLA- · utm 은 자동으로 붙는다)
 let UTM = {};
@@ -73,10 +74,35 @@ form.addEventListener('submit', e => {
   $('#lockedList').innerHTML = pv.lockedSections.map(t => `<li><b>${pair}: ${esc(t)}</b><span>Written from your two charts. It appears after you unlock the report.</span></li>`).join('');
   const named = !!(form.a_name.value.trim() && form.b_name.value.trim());
   $('#paywallTitle').textContent = named ? `Unlock ${na} & ${nb}'s full reading` : 'Unlock your full reading';
+  lastShare = cardModel({ names: [na, nb], cards: pv.cards, score: pv.score, relationTitle: pv.relationTitle });
+  $('#shareNote').textContent = '';
   const res = $('#result'); res.hidden = false;
   $('#scoreNum').textContent = pv.score;
   requestAnimationFrame(() => { $('#ringFg').style.strokeDashoffset = String(326.7 * (1 - pv.score / 100)); });
   if (!new URLSearchParams(location.search).has('shot')) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// 공유 점수 카드: 휴대폰은 공유 창(그림 + 주소), 컴퓨터는 그림 내려받기
+let lastShare = null;
+async function makeCardBlob() {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  drawCard(c.getContext('2d'), lastShare, location.host || 'inyeon');
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+$('#share').addEventListener('click', async () => {
+  if (!lastShare) return;
+  const note = $('#shareNote'), url = shareUrl(location.origin + location.pathname);
+  try {
+    const blob = await makeCardBlob();
+    const file = new File([blob], 'inyeon-match.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], text: `Our Korean saju match: ${lastShare.score}. What is yours?`, url });
+      return;
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'inyeon-match.png'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    try { await navigator.clipboard.writeText(url); note.textContent = 'Card saved. Link copied too.'; } catch { note.textContent = 'Card saved.'; }
+  } catch (x) { if (x && x.name !== 'AbortError') note.textContent = 'Could not make the card on this browser.'; }
 });
 
 $('#buy').addEventListener('click', () => {
