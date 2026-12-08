@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inyeon: Korean Saju compatibility for two</title>
+<meta name="description" content="Enter two birthdays and get your Korean Saju compatibility reading in 60 seconds.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><span class="brand-han">인연</span><span class="brand-en">Inyeon</span></a>
+  <a class="top-cta" href="#start">Start free</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Korean Saju compatibility</p>
+      <h1>In Korea, couples read their Saju before they say yes.</h1>
+      <p class="lede">Enter two birthdays. See your Korean compatibility reading in 60 seconds, calculated from the real solar calendar and not from a quiz.</p>
+      <a class="btn" href="#start">Read our Saju free</a>
+      <p class="fine">Free preview. No card needed to see your score.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sample">
+        <div class="sample-row">
+          <div class="mini-card wood"><span class="han">甲子</span><span class="mini-title">Yang Wood Rat</span></div>
+          <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" style="stroke-dashoffset:42"/></svg><span class="ring-num">87</span></div>
+          <div class="mini-card fire"><span class="han">丁丑</span><span class="mini-title">Yin Fire Ox</span></div>
+        </div>
+        <p class="sample-line">One feeds the other</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="step"><span class="n">1</span><h3>Two birthdays</h3><p>Date, time if you know it, and the city where each of you was born.</p></div>
+    <div class="step"><span class="n">2</span><h3>Four pillars each</h3><p>We convert each birth moment into the year, month, day, and hour pillars used in Korean Saju.</p></div>
+    <div class="step"><span class="n">3</span><h3>One reading for two</h3><p>See how your elements meet: where you click, and where to be careful.</p></div>
+  </section>
+
+  <section class="form-wrap" id="start">
+    <h2>Start with your birthdays</h2>
+    <p class="sub">Takes about a minute. Your partner's time of birth is optional.</p>
+    <form id="f" novalidate>
+      <div class="people">
+        <fieldset class="person" data-p="a">
+          <legend>You</legend>
+          <label>First name <span class="opt">optional</span><input name="a_name" maxlength="24" autocomplete="off"></label>
+          <div class="row3">
+            <label>Month<select name="a_m" required></select></label>
+            <label>Day<select name="a_d" required></select></label>
+            <label>Year<select name="a_y" required></select></label>
+          </div>
+          <label>Time of birth<input type="time" name="a_t"></label>
+          <label class="check"><input type="checkbox" name="a_unknown"> I do not know the time</label>
+          <label>Born in<select name="a_tz" required></select></label>
+        </fieldset>
+        <fieldset class="person" data-p="b">
+          <legend>Your partner</legend>
+          <label>First name <span class="opt">optional</span><input name="b_name" maxlength="24" autocomplete="off"></label>
+          <div class="row3">
+            <label>Month<select name="b_m" required></select></label>
+            <label>Day<select name="b_d" required></select></label>
+            <label>Year<select name="b_y" required></select></label>
+          </div>
+          <label>Time of birth<input type="time" name="b_t"></label>
+          <label class="check"><input type="checkbox" name="b_unknown"> I do not know the time</label>
+          <label>Born in<select name="b_tz" required></select></label>
+        </fieldset>
+      </div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="btn wide" type="submit">Reveal our reading</button>
+      <p class="fine center">We use birth details only to calculate your reading and delete them after 30 days.</p>
+    </form>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <p class="eyebrow center">Your free preview</p>
+    <div class="pair">
+      <article class="card" id="cardA"></article>
+      <div class="score">
+        <div class="ring big"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/></svg><span class="ring-num" id="scoreNum">0</span></div>
+        <p class="score-label">Saju match score</p>
+      </div>
+      <article class="card" id="cardB"></article>
+    </div>
+    <div class="verdict">
+      <h2 id="relTitle"></h2>
+      <p id="relLine"></p>
+      <p class="note" id="notes" hidden></p>
+    </div>
+
+    <div class="locked">
+      <ul class="locked-list" id="lockedList" aria-hidden="true"></ul>
+      <div class="paywall">
+        <h3 id="paywallTitle">Unlock your full reading</h3>
+        <p>Five more sections written from your two charts, plus a score card you can share.</p>
+        <button class="btn wide" id="buy" type="button">Unlock the full report: $9.99</button>
+        <p class="fine center" id="buyNote">One payment. Delivered by email in about 2 minutes. Not happy? Reply for a full refund.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside">
+    <h2>What is inside the full report</h2>
+    <div class="grid">
+      <div class="item"><h3>Your two day pillars</h3><p>Each of you gets one of 60 traditional pillar cards, with your core nature, how you love, and what to watch.</p></div>
+      <div class="item"><h3>Why your elements fit</h3><p>Wood, Fire, Earth, Metal, Water: which of you feeds, mirrors, or shapes the other.</p></div>
+      <div class="item"><h3>Where you click</h3><p>Harmony pairs and triads between your charts, explained in plain English.</p></div>
+      <div class="item"><h3>Where to be careful</h3><p>The honest part. Where your rhythms differ and what helps.</p></div>
+      <div class="item"><h3>Your 2027 together</h3><p>2027 is a Fire year. See what that means for each of you.</p></div>
+      <div class="item"><h3>Shareable score card</h3><p>A clean image of your score and pillars, sized for stories.</p></div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-text">
+      <h2>What is Saju?</h2>
+      <p>Saju (사주) means four pillars. It is the Korean tradition of reading the year, month, day, and hour of birth as eight characters, each tied to one of five elements.</p>
+      <p>Korean families have compared two people's Saju before engagements for centuries. The practice is called gunghap (궁합), and it is still common today.</p>
+      <p>Unlike a Western sun sign, a Saju chart changes with the exact solar term and the hour, so two people born in the same month can read very differently.</p>
+    </div>
+    <div class="pillars" aria-hidden="true">
+      <div class="pl"><span>Hour</span><b>庚</b><b>午</b></div>
+      <div class="pl"><span>Day</span><b>甲</b><b>辰</b></div>
+      <div class="pl"><span>Month</span><b>丙</b><b>寅</b></div>
+      <div class="pl"><span>Year</span><b>甲</b><b>辰</b></div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <details><summary>Is this the same as a Chinese zodiac match?</summary><p>No. The zodiac animal is only one of eight characters in a Saju chart. We read all of the ones your birth data allows.</p></details>
+    <details><summary>What if I do not know a birth time?</summary><p>You still get a reading from the year, month, and day pillars. We leave the hour pillar out and tell you so.</p></details>
+    <details><summary>How is the chart calculated?</summary><p>We convert each birth moment to the sun's position and use the traditional solar terms, with time zone and daylight saving time taken into account. If someone was born within minutes of a solar term change, we flag it.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Yes. Reply to your delivery email and we refund you in full.</p></details>
+    <details><summary>Is this a prediction?</summary><p>No. Saju is a traditional way of reflecting on personality and relationships. It is for enjoyment and self reflection, and it is not advice about health, money, or legal matters.</p></details>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><span class="brand-han">인연</span> Inyeon means the tie that brings two people together.</p>
+  <p class="fine">For reflection and enjoyment. Not advice about health, money, or legal matters.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

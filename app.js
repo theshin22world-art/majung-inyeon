@@ -1,0 +1,94 @@
+// 판매 화면 동작: 생일 입력 → 계산(브라우저 안에서) → 무료 맛보기 → 결제 벽
+// 결제는 아직 연결하지 않았다. 결제사가 정해지면 CHECKOUT_URL 만 넣는다 (주문에 팀 코드 CLA 를 붙인다).
+import { computeSaju, computeMatch } from './lib/engine/saju.mjs';
+import { buildPreview } from './lib/report/content.mjs';
+import { rememberUtm, newOrderId, checkoutUrl } from './track.mjs';
+
+const CHECKOUT_URL = '';   // 결제사가 정해지면 결제 주소만 넣는다 (주문번호 CLA- · utm 은 자동으로 붙는다)
+let UTM = {};
+try { UTM = rememberUtm(location.search, sessionStorage); } catch { UTM = {}; }
+
+// 자주 나오는 출생 도시. [표시 이름, 시간대]. 목록에 없으면 맨 아래 "다른 시간대"에서 고른다.
+const CITIES = [
+  ['New York, USA', 'America/New_York'], ['Los Angeles, USA', 'America/Los_Angeles'], ['Chicago, USA', 'America/Chicago'], ['Houston, USA', 'America/Chicago'],
+  ['Denver, USA', 'America/Denver'], ['Phoenix, USA', 'America/Phoenix'], ['Seattle, USA', 'America/Los_Angeles'], ['Miami, USA', 'America/New_York'],
+  ['Honolulu, USA', 'Pacific/Honolulu'], ['Anchorage, USA', 'America/Anchorage'], ['Toronto, Canada', 'America/Toronto'], ['Vancouver, Canada', 'America/Vancouver'],
+  ['Mexico City, Mexico', 'America/Mexico_City'], ['Sao Paulo, Brazil', 'America/Sao_Paulo'], ['London, UK', 'Europe/London'], ['Dublin, Ireland', 'Europe/Dublin'],
+  ['Paris, France', 'Europe/Paris'], ['Berlin, Germany', 'Europe/Berlin'], ['Madrid, Spain', 'Europe/Madrid'], ['Rome, Italy', 'Europe/Rome'],
+  ['Lagos, Nigeria', 'Africa/Lagos'], ['Johannesburg, South Africa', 'Africa/Johannesburg'], ['Dubai, UAE', 'Asia/Dubai'], ['Mumbai, India', 'Asia/Kolkata'],
+  ['Singapore', 'Asia/Singapore'], ['Manila, Philippines', 'Asia/Manila'], ['Hong Kong', 'Asia/Hong_Kong'], ['Seoul, South Korea', 'Asia/Seoul'],
+  ['Tokyo, Japan', 'Asia/Tokyo'], ['Sydney, Australia', 'Australia/Sydney'], ['Melbourne, Australia', 'Australia/Melbourne'], ['Auckland, New Zealand', 'Pacific/Auckland'],
+];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const $ = s => document.querySelector(s);
+const form = $('#f');
+const opt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
+
+for (const p of ['a', 'b']) {
+  const m = form[`${p}_m`], d = form[`${p}_d`], y = form[`${p}_y`], tz = form[`${p}_tz`];
+  m.append(opt('', 'Month')); MONTHS.forEach((n, i) => m.append(opt(i + 1, n)));
+  d.append(opt('', 'Day')); for (let i = 1; i <= 31; i++) d.append(opt(i, i));
+  y.append(opt('', 'Year')); for (let i = new Date().getFullYear(); i >= 1930; i--) y.append(opt(i, i));
+  tz.append(opt('', 'Choose a city'));
+  CITIES.forEach(([name, zone]) => tz.append(opt(zone, name)));
+  const other = document.createElement('optgroup'); other.label = 'Other time zones';
+  let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch { zones = []; }
+  zones.forEach(z => other.append(opt(z, z.replaceAll('_', ' '))));
+  tz.append(other);
+  form[`${p}_unknown`].addEventListener('change', e => { form[`${p}_t`].disabled = e.target.checked; if (e.target.checked) form[`${p}_t`].value = ''; });
+}
+
+function readPerson(p, label) {
+  const y = +form[`${p}_y`].value, m = +form[`${p}_m`].value, d = +form[`${p}_d`].value, zone = form[`${p}_tz`].value;
+  if (!y || !m || !d) throw new Error(`Please enter the full birth date for ${label}.`);
+  if (!zone) throw new Error(`Please choose where ${label === 'you' ? 'you were' : 'your partner was'} born.`);
+  const t = form[`${p}_unknown`].checked ? '' : form[`${p}_t`].value;
+  const input = { year: y, month: m, day: d, timeZone: zone };
+  if (t) { const [h, mi] = t.split(':').map(Number); input.hour = h; input.minute = mi; }
+  try { return computeSaju(input); } catch { throw new Error(`That date does not exist. Please check the birth date for ${label}.`); }
+}
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function renderCard(el, card, who) {
+  el.className = `card ${card.element.toLowerCase()}`;
+  el.innerHTML = `<span class="who">${esc(who)}</span><span class="han">${card.han}</span><span class="ko">${card.ko} day pillar</span><h3>${card.title}</h3><p>${card.headline}</p>`;
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const err = $('#err'); err.hidden = true;
+  let a, b;
+  try { a = readPerson('a', 'you'); b = readPerson('b', 'your partner'); }
+  catch (x) { err.textContent = x.message; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  const match = computeMatch(a, b), pv = buildPreview(a, b, match);
+  const na = form.a_name.value.trim() || 'You', nb = form.b_name.value.trim() || 'Your partner';
+  renderCard($('#cardA'), pv.cards[0], na); renderCard($('#cardB'), pv.cards[1], nb);
+  $('#relTitle').textContent = pv.relationTitle; $('#relLine').textContent = pv.oneLine;
+  const notes = [];
+  if (!a.timeKnown || !b.timeKnown) notes.push('Birth time missing for at least one of you, so the hour pillar is left out.');
+  if (a.warnings.includes('term_boundary') || b.warnings.includes('term_boundary')) notes.push('One of you was born within minutes of a solar term change. The month pillar could fall on either side.');
+  $('#notes').hidden = !notes.length; $('#notes').textContent = notes.join(' ');
+  // 잠긴 목차에 두 사람 이름을 넣는다: 이미 "우리 것" 인 내용이 잠겨 있다고 느끼게 (마케팅 교본 2절 2번)
+  const pair = form.a_name.value.trim() && form.b_name.value.trim() ? `${esc(na)} & ${esc(nb)}` : 'You two';
+  $('#lockedList').innerHTML = pv.lockedSections.map(t => `<li><b>${pair}: ${esc(t)}</b><span>Written from your two charts. It appears after you unlock the report.</span></li>`).join('');
+  const named = !!(form.a_name.value.trim() && form.b_name.value.trim());
+  $('#paywallTitle').textContent = named ? `Unlock ${na} & ${nb}'s full reading` : 'Unlock your full reading';
+  const res = $('#result'); res.hidden = false;
+  $('#scoreNum').textContent = pv.score;
+  requestAnimationFrame(() => { $('#ringFg').style.strokeDashoffset = String(326.7 * (1 - pv.score / 100)); });
+  if (!new URLSearchParams(location.search).has('shot')) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+$('#buy').addEventListener('click', () => {
+  if (CHECKOUT_URL) { location.href = checkoutUrl(CHECKOUT_URL, { orderId: newOrderId(), utm: UTM }); return; }
+  $('#buyNote').textContent = 'Checkout opens soon. Your preview stays free.';
+});
+
+// 시험 · 캡처용: ?demo 를 붙이면 예시 값(지어낸 날짜)으로 채우고 결과까지 연다
+if (new URLSearchParams(location.search).has('demo')) {
+  const set = (k, v) => { form[k].value = v; };
+  set('a_name', 'Ava'); set('a_m', 5); set('a_d', 3); set('a_y', 1994); set('a_t', '08:20'); set('a_tz', 'America/Los_Angeles');
+  set('b_name', 'Noah'); set('b_m', 11); set('b_d', 22); set('b_y', 1992); set('b_tz', 'America/New_York');
+  form.b_unknown.checked = true; form.b_t.disabled = true;
+  form.requestSubmit();
+}
