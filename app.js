@@ -12,8 +12,8 @@ import { init as initMotion, setReel } from './motion.mjs';
 const LANG = pickLang(location.search, localStorage, navigator.language);
 await loadLang(LANG);
 applyLang(document.body, LANG);
-mountSwitcher(document.querySelector('.topbar .r'), LANG, () => location.reload());
-initMotion();   // 샘플 템플릿의 움직임 (번역이 끝난 글자로)
+try { mountSwitcher(document.querySelector('.topbar .r') || document.querySelector('.topbar') || document.body, LANG, () => location.reload()); } catch {}
+try { initMotion(); } catch (x) { console.warn('motion', x); }   // 샘플 템플릿의 움직임 (번역이 끝난 글자로). 실패해도 폼은 살아 있어야 한다
 
 const CHECKOUT_URL = 'https://shiniverse85.gumroad.com/l/inyeon';   // Gumroad 상품 (대표 결정 · 2026-12-08 게시). 주문번호 CLA- · utm 은 자동으로 붙는다
 let UTM = {};
