@@ -487,3 +487,7 @@ body { background:var(--bg) var(--hanji); }
   .menu a{font-size:27px}
   /* 입력칸은 16px 유지: 아이폰은 16px 보다 작으면 입력할 때 화면이 저절로 확대된다 */
 }
+
+/* 기점 교차 검토(#178) 반영: 첫 화면 버튼 옆에 예시 커플 링크 (상대 생일을 모르는 방문자용) */
+.hero .hero-demo{display:block;margin-top:14px;color:var(--ink2);text-decoration:underline;text-underline-offset:4px}
+.hero .hero-demo:hover{color:var(--navy)}
